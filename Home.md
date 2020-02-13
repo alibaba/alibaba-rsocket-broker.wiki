@@ -1,6 +1,8 @@
 Alibaba RSocket Broker
 ======================
 
+![Logo](img/logo.png)
+
 Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相关的介绍。
 
 ### 大事记
