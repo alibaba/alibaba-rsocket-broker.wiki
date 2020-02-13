@@ -1,4 +1,19 @@
 Alibaba RSocket Broker
 ======================
 
-Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和产品介绍相关的知识。
+Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相关的介绍。
+
+### 大事记
+
+* 2019年9月10日：Reactive Foundation成立
+* 2019年9月30日：Spring 5.2发布，添加RSocket支持
+* 2019年10月16日: Spring Boot 2.2.0发布，通过RSocket Starter正式支持RSocket
+* 2019年12月11日: Alibaba RSocket Broker正式开源，支持Service Mesh、流式消息和IoT
+
+
+### 媒体报道
+
+* Linux 基金会宣布启动反应性基金会: https://www.infoq.cn/article/DFEBSouGtWabBTjzrWCt
+* 阿里雷卷：Reactive 基金会的成立将对开发方式带来哪些影响？ https://www.infoq.cn/article/PFjVRogo9wG0sWD03NlK
+* 专访阿里雷卷：为什么 Reactive 会突然受到了关注？ https://www.infoq.cn/article/NTxOsxyL7s1RXfSeIved
+* Reactive 架构升级实践——淘宝全站业务的全异步流式架构升级 https://www.infoq.cn/article/C7FELEXrRfKDVV88Nfub
