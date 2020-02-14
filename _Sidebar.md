@@ -25,10 +25,10 @@
 
 * [Java](https://github.com/rsocket/rsocket-java)
 * [Kotlin/Android](https://github.com/rsocket/rsocket-kotlin)
-* [JavaScript](https://github.com/rsocket/rsocket-js)
+* [JavaScript/Node.js](https://github.com/rsocket/rsocket-js)
 * [Python](https://github.com/rsocket/rsocket-py)
 * [Go](https://github.com/rsocket/rsocket-go)
 * [.Net](https://github.com/rsocket/rsocket-net)
 * [C++](https://github.com/rsocket/rsocket-cpp)
-* [Rust](https://github.com/rsocket/rsocket-rust)
+* [Rust/WebAssembly](https://github.com/rsocket/rsocket-rust)
 * [Ruby](https://github.com/rsocket/rsocket-rb)
