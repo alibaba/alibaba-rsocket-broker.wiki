@@ -1,6 +1,6 @@
 ![RSocket](https://raw.githubusercontent.com/rsocket/rsocket-artwork/master/rsocket-horizontal-logo/SVG/r-socket-horizontal-pink.svg)
 
-#### Protocol
+#### Network Protocol
 
 * Binary: byte stream
 * Async message
@@ -16,8 +16,8 @@
 
 #### Transports
 
-* TCP
-* WebSocket
+* TCP+TLS
+* WebSocket+TLS
 * UDP(Aeron)
 * RDMA
 
