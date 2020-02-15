@@ -20,7 +20,7 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 
 ### 二进制RoutingMetadata
 考虑到使用文本解析比较消耗性能，所以针对broker场景设计了一个Binary Routing，将路由文本进行hashcode化，然后基于hashcode的int值进行逻辑判断，这样就免去在broker上的RSocket协议解析，做到性能机制。
-相信信息，请参考 [BinaryRoutingMetadata](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/alibaba-rsocket-core/src/main/java/com/alibaba/rsocket/metadata/BinaryRoutingMetadata.java)
+详细信息，请参考 [BinaryRoutingMetadata](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/alibaba-rsocket-core/src/main/java/com/alibaba/rsocket/metadata/BinaryRoutingMetadata.java)
 
 
 目前RSocket Broker同时支持两套路由策略，这样可以保证注入Spring RSocket、HTTP Gateway等都能顺利接入。
