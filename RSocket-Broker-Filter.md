@@ -8,7 +8,7 @@ RSocket Broker端提供了Filter机制，方便开发者对Broker进行功能扩
 
 ### 如何编写一个Filter
 
-* 在alibaba-broker-server下新建一个类型，如XxxxxRSocketFilter
+* 在alibaba-broker-server下新建一个Filter类，如XxxxxRSocketFilter，然后extends RSocketFilter，实现相关的抽象方法
 * 将XxxxxRSocketFilter注册为Spring Bean，然后Broker会自动加载这个Filter
 * 在RSocket Broker控制台的RSocket Filters，你可以看到broker加载的所有的filter
 
@@ -18,35 +18,14 @@ RSocket Broker端提供了Filter机制，方便开发者对Broker进行功能扩
 RSocketFilter包含一个refresh的方法，如果你要实现在UI端动态规则调整，只需要实现这个refresh接口。 目前这一功能需要定制开发，主要是有一个集中规则存储的问题。
 
 ```java
-public interface RSocketFilter {
-    /**
-     * filter or not
-     *
-     * @param exchange request exchange
-     * @return filter required or not
-     */
-    Mono<Boolean> shouldFilter(RSocketExchange exchange);
-
-    /**
-     * run filter logic, no block code
-     *
-     * @param exchange request exchange
-     */
-    Mono<Void> run(RSocketExchange exchange);
-
-    /**
-     * filter name or description
-     *
-     * @return filter name
-     */
-    String name();
-
+public abstract class RSocketFilter {
+    
     /**
      * refresh filter logic dynamically
      *
      * @param properties properties configuration
      */
-    default void refresh(String properties) {
+    public void refresh(String properties) {
 
     }
 }
