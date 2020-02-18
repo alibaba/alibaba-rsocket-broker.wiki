@@ -10,7 +10,7 @@ RSocket Broker端提供了Filter机制，方便开发者对Broker进行功能扩
 
 * 在alibaba-broker-server下新建一个Filter类，如XxxxxRSocketFilter，然后extends RSocketFilter，实现相关的抽象方法
 * 将XxxxxRSocketFilter注册为Spring Bean，然后Broker会自动加载这个Filter
-* 在RSocket Broker控制台的RSocket Filters，你可以看到broker加载的所有的filter
+* 在RSocket Broker控制台的RSocket Filters，你可以看到broker加载的所有的filter，同时你可以enable/disable对应的filter
 
 你可以参考样例代码： [CanaryFilter](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/alibaba-broker-server/src/main/java/com/alibaba/rsocket/broker/filters/CanaryFilter.java)
 
