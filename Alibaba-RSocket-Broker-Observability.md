@@ -1,0 +1,26 @@
+Alibaba RSocket Broker可观测性，目前主要包括Metrics、Logging的支持。
+
+
+### Prometheus支持
+Alibaba RSocket Broker是基于Spring Boot的应用，默认集成了Micrometer的Prometheus模块，
+我们可以通过 http://localhost:9997/actuator/prometheus 就可以访问Prometheus格式的metrics。
+
+另外，我们只需要在Prometheus的配置项中添加rsocket broker对应的scrape_config，配置样例如下：
+
+```yaml
+scrape_configs:
+  - job_name: 'alibaba-rsocket-broker'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['broker_ip:9997']
+```
+
+### 日志支持
+Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统也提供了对应的Logback、Log4j和Spring Boot的支持，大家可以自行参考日志系统对应的开发文档。  
+这里列举一些接入案例供大家参考：
+
+* 在spring boot中三分钟上手阿里云日志服务Log Service: https://neatlifecoco.com/15589619730811.html
+* Logback JSON encoder and appenders: https://github.com/logstash/logstash-logback-encoder
+
+关于Spring Boot的logging特性，请访问： [Spring Boot features logging](https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#boot-features-logging)
