@@ -26,3 +26,23 @@ Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统
 * Logback JSON encoder and appenders: https://github.com/logstash/logstash-logback-encoder
 
 关于Spring Boot的logging特性，请访问： [Spring Boot features logging](https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#boot-features-logging)
+
+### Tracing
+RSocket在协议设计上，已经考虑到对Tracing的支持，可以参考 https://github.com/rsocket/rsocket/blob/master/Extensions/Tracing-Zipkin.md
+Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些问题，这一特性还没有被加入到RSocket Broker中。
+
+接下来的一些工作：
+
+* Zipkin Server添加RSocket协议支持，通过RSocket fireAndForget接收span
+* RSocket Broker整合Brave https://github.com/openzipkin/brave/tree/master/brave
+
+希望通过这些功能能够将整体提升Broker的性能。
+
+如果你现在就像实现Tracing的功能，我们建议在RSocketBrokerResponderHandler.java和RSocketResponderHandler.java中添加Tracing支持。
+
+```
+ ScopedSpan span = tracer.startScopedSpanWithParent("alibaba-rsocket-broker",parentSpan);
+ return rsocket.requestResponse(payload)
+                .doOnError((span::error))
+                .doFinally((signalType -> span.finish()));
+```
