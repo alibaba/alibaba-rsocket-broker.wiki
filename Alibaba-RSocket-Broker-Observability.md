@@ -33,7 +33,7 @@ Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些�
 
 接下来的一些工作：
 
-* Zipkin Server添加RSocket协议支持，通过RSocket fireAndForget接收span
+* Zipkin Server添加RSocket协议Collector，通过RSocket fireAndForget接收span。
 * RSocket Broker整合Brave https://github.com/openzipkin/brave/tree/master/brave
 
 希望通过这些功能能够将整体提升Broker的性能。
