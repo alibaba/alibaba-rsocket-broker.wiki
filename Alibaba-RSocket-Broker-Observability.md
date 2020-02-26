@@ -16,6 +16,8 @@ scrape_configs:
       - targets: ['broker_ip:9997']
 ```
 
+更多关于Micrometer的Prometheus和Grafana集成，请参考Micrometer Prometheus文档 http://micrometer.io/docs/registry/prometheus
+
 ### 日志支持
 Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统也提供了对应的Logback、Log4j和Spring Boot的支持，大家可以自行参考日志系统对应的开发文档。  
 这里列举一些接入案例供大家参考：
