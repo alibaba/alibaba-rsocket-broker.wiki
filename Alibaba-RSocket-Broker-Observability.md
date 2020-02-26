@@ -33,10 +33,11 @@ Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些�
 
 接下来的一些工作：
 
-* Zipkin Server添加RSocket协议Collector，通过RSocket fireAndForget接收span。
-* RSocket Broker整合Brave https://github.com/openzipkin/brave/tree/master/brave
+* Zipkin Server添加RSocket支持，通过RSocket fireAndForget完成span的采集。目前的方案是Spring Boot 2.2.x + @EnableZipkinServer + Spring RSocket
+* Zipkin Sender RSocket实现，这个并不是什么问题。 可能需要提供一个ZipkinService，这样任何应用都可以通过RSocket Broker完成span发送，而不用关注Zipkin Server在哪里
+* Brave对接代码完成 https://github.com/openzipkin/brave/tree/master/brave
 
-希望通过这些功能能够将整体提升Broker的性能。
+希望通过这些功能能够将整体提升Broker的性能。 同时希望能将Zipkin服务化。
 
 如果你现在就像实现Tracing的功能，我们建议在RSocketBrokerResponderHandler.java和RSocketResponderHandler.java中添加Tracing支持。
 
