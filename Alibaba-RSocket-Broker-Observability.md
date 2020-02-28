@@ -29,17 +29,19 @@ Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统
 
 ### Tracing
 RSocket在协议设计上，已经考虑到对Tracing的支持，可以参考 https://github.com/rsocket/rsocket/blob/master/Extensions/Tracing-Zipkin.md
-Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些问题，这一特性还没有被加入到RSocket Broker中。
+Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些问题，这一特性还没有被内置。 接下来我们会通过Adapter方式进行扩展。
 
-接下来的一些工作：
+目前的一些工作：
 
-* Zipkin Server添加RSocket支持，通过RSocket fireAndForget完成span的采集。目前的方案是Spring Boot 2.2.x + @EnableZipkinServer + Spring RSocket
-* Zipkin Sender RSocket实现，这个并不是什么问题。 可能需要提供一个ZipkinService，这样任何应用都可以通过RSocket Broker完成span发送，而不用关注Zipkin Server在哪里
+* Zipkin Server With RSocket Collector:  通过RSocket fireAndForget完成span的采集。目前的方案是Spring Boot 2.2.x + @EnableZipkinServer + Spring RSocket https://github.com/linux-china/zipkin-rsocket-server
+* Zipkin Sender RSocket实现，这个并不是什么问题。 可能需要提供一个ZipkinService，这样任何应用都可以通过RSocket Broker完成span发送，而不用关注Zipkin Server在哪里。 https://github.com/linux-china/zipkin-sender-rsocket
 * Brave对接代码完成 https://github.com/openzipkin/brave/tree/master/brave
 
-希望通过这些功能能够将整体提升Broker的性能。 同时希望能将Zipkin服务化。
+希望通过这些调整能够将Tracing整合到Broker，同时不影响Broker的性能，于此同时Zipkin服务RSocket化，应用不用进行Zipkin相关的配置。
 
-如果你现在就像实现Tracing的功能，我们建议在RSocketBrokerResponderHandler.java和RSocketResponderHandler.java中添加Tracing支持。
+### 实现思路
+
+* Responder Handler实现： 如果你现在就像实现Tracing的功能，我们建议在RSocketBrokerResponderHandler.java和RSocketResponderHandler.java中添加Tracing支持。
 
 ```
  ScopedSpan span = tracer.startScopedSpanWithParent("alibaba-rsocket-broker",parentSpan);
@@ -47,3 +49,6 @@ Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些�
                 .doOnError((span::error))
                 .doFinally((signalType -> span.finish()));
 ```
+
+* RSocketInterceptor: 通过ResponderPlugin，拦截RSocket，解析TracingMetadata完成trace。
+
