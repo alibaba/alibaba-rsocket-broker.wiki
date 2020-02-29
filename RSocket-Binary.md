@@ -42,5 +42,28 @@ Mono<Void> _updateAvatar(ByteBuf byteBuf) {
 }
 ```
 
+### 二进制作为返回值
+
+如果ByteBuf作为返回值类型，这里主要有两个场景：
+
+* 第一种是用于告知RSocket SDK不要进行反序列化，因为我接下来要进行其他输出，如REST API输出
+
+```
+    //接口声明
+    Mono<ByteBuffer> findById(Integer id);
+    
+    //服务端实现
+    Mono<User> findById(Integer id);
+```
+
+* 第二种是真的二进制，开发者要自行进行ByteBuf内容解析，至于如何解析，是服务实现方开发者自行决定的，如下：
+
+```
+public interface UserServiceExtra {
+    @ServiceMapping(decoding = "application/json")
+    Mono<ByteBuffer> findById(Integer id);
+}
+```
+
 
 
