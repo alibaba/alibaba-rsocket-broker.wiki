@@ -132,6 +132,8 @@ interface UserAggregateService {
 }
 ```
 
+如果你使用Kotlin来编写FaaS，你可能会用到这样的特性： 你不需要引入对方那么大的SDK，Kotlin的interface和data class也非常简单。
+
 ##### 函数重载支持
 前面我们讲到考虑多语言的要求，函数不能重名。如果你还想在Java中使用函数重载，请使用@ServiceMapping调整value值来达到函数重载的目的。样例代码如下：
 
