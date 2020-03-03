@@ -1,10 +1,23 @@
-Alibaba RSocket Broker采用CloudEvents数据格式对所有接入的应用进行事件通知，如配置推送、集群变更、应用上下线和自定义事件通知等。
+事件广播是RSocket Broker设计中一个非常重要的特性，目前主要包括以下内容：
 
-目前广播主要是Broker多所有接入的应用进行广播，包含以下几种模式：
+* 应用广播: 对所有接入到RSocket Broker的应用进行事件广播
+* 集群内部广播: RSocket Broker之间的事件广播
+* 基于CloudEvents的JSON数据格式: 基于CloudEvents规范，数据格式为JSON
+* 通过RSocket协议的metadataPush进行通讯: metadataPush是RSocket协议事件推送标准接口
+
+### 应用广播
+应用广播是Broker多所有接入的应用进行事件推送，包含以下几种模式：
 
 * 一对一定点推送: 给特定的应用实例发送事件，如在做变更测试等
 * 一对广播: 主要是通知某一应用的所有实例，如某一应用配置发生变化，你可以使用该接口进行配置推送
 * 全体广播: 给接入的所有应用实例发送事件广播，如broker集群变更等。
+
+基于是应用广播的核心场景主要包括:
+
+* 配置推送: 通过Broker完成应用的配置信息推送
+* 集群变更: 集群发生变更时，会给所有接入的应用发送通知，应用会基于新的集群拓扑结构进行重连，保证服务的发布和服务调用的顺利
+* 应用上下线: 应用侧也可以发送事件给broker集群，保证应用的优雅上下线
+* 自定义事件通知: 根据你的实际业务场景进行自定义事件推送
 
 对应的Java接口如下: 
 
@@ -51,3 +64,14 @@ public class XxxxCloudEventProcessor {
     }
 }    
 ```
+
+### RSocket Broker集群广播
+目前RSocket Broker采用gossip进行集群内消息广播，如统一设置过滤器规则、调整应用权重等，你可以根据实际的业务需求进行扩展。
+
+```java
+interface RSocketBrokerManager  {
+    Mono<String> broadcast(CloudEventImpl<?> cloudEvent);
+}
+```
+
+*注意*: RSocket Broker内部的服务器上下线，这个不在广播范畴内。
