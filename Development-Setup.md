@@ -1,13 +1,13 @@
 Alibaba RSocket Broker开发环境一览: 
 
-* JDK 8 & Maven 3.5+ & Node.js 12+
+* JDK 8 & Maven 3.5+ & Node.js 10.x
 * Docker
 * Vagrant
 * Toxiproxy
 * MiniKube
 
 ### JDK 8 & Maven 3.5+
-Alibaba RSocket Broker基于Java 8开发，使用Apache Maven 3.5进行编译。由于Broker控制台使用Vaadin 14开发，所以需要Node.js 10+版本支持，但是我们建议使用Node.js 12 LTS版本。
+Alibaba RSocket Broker基于Java 8开发，使用Apache Maven 3.5进行编译。由于Broker控制台使用Vaadin 14开发，所以需要Node.js 10.x版本支持，但是我们建议使用Node.js 12 LTS版本。
 关于IDE工具方面，Alibaba RSocket Broker使用IntelliJ IDEA进行开发，当然这个只是建议。
 
 ### Docker镜像
