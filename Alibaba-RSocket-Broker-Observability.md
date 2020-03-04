@@ -18,6 +18,13 @@ scrape_configs:
 
 更多关于Micrometer的Prometheus和Grafana集成，请参考Micrometer Prometheus文档 http://micrometer.io/docs/registry/prometheus
 
+这里列举一下默认的一些metrics项：
+
+* 基于service name的调用次数
+* RSocket的四个通讯接口调用次数
+* 连接到broker的应用数、服务接口数量、服务提供方数量
+* broker集群的机器数
+
 ### 日志支持
 Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统也提供了对应的Logback、Log4j和Spring Boot的支持，大家可以自行参考日志系统对应的开发文档。  
 这里列举一些接入案例供大家参考：
