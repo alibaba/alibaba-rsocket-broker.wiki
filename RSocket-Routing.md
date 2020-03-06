@@ -8,7 +8,7 @@
 * version: 服务的版本，如1.0.0，出于A/B测试等，可能有不同的版本划分，如灰度测试等
 * service name: 这个是服务的全名，如com.alibaba.user.UserService，这个主要是服务名称的定位，包括命名空间 + 服务名
 * method: 也就是要最终的处理函数，如Java Interface中的函数，gRPC中的rpc函数等
-* endpoint: 指定目标服务器，这个主要用于调试等，在RoutingMetadata中已tag方式保存
+* endpoint(接入点): 指定目标服务器，这个主要用于开发调试、A/B测试等场景，也可以做一对一的调试
 
 目前大多数路由都是基于文本匹配的，如果Spring RSocket中使用@MessageMapping的value和路由Key的匹配。在Alibaba RSocket中，路由key的格式如下:
 
@@ -24,6 +24,23 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 
 
 目前RSocket Broker同时支持两套路由策略，这样可以保证注入Spring RSocket、HTTP Gateway等都能顺利接入。
+
+### Endpoint说明
+接入点是指请求方指定服务处理的目标服务器，如IP、服务ID、或者服务元信息。 在构建RSocket ServiceStub的RSocketRemoteServiceBuilder中你可以指定endpoint，典型支持如下：
+
+```
+ip=192.168.1.33
+uuid=xxxxxx
+```
+这些值，你可以在RSocket控制台查找到。
+
+还有一种是基于元信息查找，如在RSocket服务端应用的application.properties文件包含RSocket metadata元信息，如下述开发者为lijuan:
+
+```
+rsocket.metadata.developer=leijuan
+```
+
+那么你将endpoint调整"developer=leijuan"，就可以将请求路由到包含对应metadata的服务提供方。
 
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
