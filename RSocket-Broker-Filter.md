@@ -1,11 +1,13 @@
 RSocket Broker端提供了Filter机制，方便开发者对Broker进行功能扩展，典型的场景如：
 
 * 可观测性(Observability): logging, metrics & tracing
-* 动态路由(Dynamic Routing): 动态调整路由规则，如进行A/B测试等
-* 审计(Audition): 构建服务调用链光鲜，可用于服务治理
-* 断路保护(Circuit Breaker):
+* 动态路由(Dynamic Routing): 动态调整路由规则，如进行A/B测试等，通过GSVRoutingMetadata对象字段的调整，可动态调整路由。
+* 审计(Audition): 构建服务间调用链，可用于服务治理
+* 断路保护(Circuit Breaker): 根据metrics信息分析，通过filter调整相应的逻辑处理，如返回Mono.error来处理过载
 * 混沌测试(Chaos Testing): 服务不可用、服务超时、异常数据、安全入侵模拟等
-* Feature Toggle: 针对某些特定的请求或者应用开启相关的特性
+* Feature Toggle: 针对某些特定的请求或者应用开启相关的特性，路由到不同的服务版本
+
+[RSocket Routing](RSocket-Routing.md) 有关于路由的想象规则介绍。
 
 ### 如何编写一个Filter
 
