@@ -42,5 +42,7 @@ rsocket.metadata.developer=leijuan
 
 那么你将endpoint调整"developer=leijuan"，就可以将请求路由到包含对应metadata的服务提供方。
 
+*注意:* 目前endpoint并不支持多个规则的处理逻辑，如多个元信息匹配，在使用的时候注意一下。
+
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
