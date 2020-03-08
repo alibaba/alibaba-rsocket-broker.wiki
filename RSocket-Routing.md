@@ -28,7 +28,7 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 ### Endpoint说明
 接入点是指请求方指定服务处理的目标服务器，如IP、服务ID、或者服务元信息。 在构建RSocket ServiceStub的RSocketRemoteServiceBuilder中你可以指定endpoint，典型支持如下：
 
-```
+```properties
 ip=192.168.1.33
 uuid=xxxxxx
 ```
@@ -36,7 +36,7 @@ uuid=xxxxxx
 
 还有一种是基于元信息查找，如在RSocket服务端应用的application.properties文件包含RSocket metadata元信息，如下述开发者为lijuan:
 
-```
+```properties
 rsocket.metadata.developer=leijuan
 ```
 

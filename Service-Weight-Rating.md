@@ -2,7 +2,7 @@
 
 Alibaba RSocket Broker可以根据应用的power-rating配置项来调整请求的权重，你只需要在application.properties中添加以下配置，就可以调整应用的权重。
 
-```
+```properties
 rsocket.metadata.power-rating=2
 ```
 

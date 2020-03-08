@@ -58,7 +58,7 @@ Mono<Void> _updateAvatar(ByteBuf byteBuf) {
 
 * 第二种是真的二进制，开发者要自行进行ByteBuf内容解析，至于如何解析，是服务实现方开发者自行决定的，如下：
 
-```
+```java
 public interface UserServiceExtra {
     @ServiceMapping(decoding = "application/json")
     Mono<ByteBuffer> findById(Integer id);
