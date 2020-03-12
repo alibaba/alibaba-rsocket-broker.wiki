@@ -74,11 +74,11 @@ interface RSocketBrokerManager  {
 }
 ```
 
-*注意*: RSocket Broker内部的服务器上下线，这个不在广播范畴内。
+*注意*: RSocket Broker集群内的服务器上下线，这个不在广播范畴内。
 
 ### RSocket Gossip Broker集群内部的RPC
 在某些特殊的情况下，一个broker可能需要访问另外一个broker获取相关的信息，如broke的配置，当前metrics等等，
-这个时候我们可以使用 "cluster.requestResponse()" 发起对某一broker实例的调用。考虑到调用的简洁行，采用json-rpc规范实现broker到broker的调用。  
+这个时候我们可以使用 "cluster.requestResponse()" 发起对某一broker实例的调用。考虑到调用的简洁性，我们采用json-rpc规范实现broker到broker的调用。
 相信请参考Broker Cluster的gossip实现。
 
 ### References
