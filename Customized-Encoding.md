@@ -19,5 +19,12 @@ RSocket已经支持单个Payload的数据编码设置，你可以参考 [Stream 
 
 上述的格式同样多多语言场景有效，你只需要按照RSocket标准协议进行设置即可。
 
+### Hessian序列化说明
+不少Java框架都使用Hessian进行对象序列化，如Dubbo, Sofa等。 Alibaba RSocket Broker从Dubbo Hessian Lite中copy相关的handler，这样做的目的主要是数据格式兼容，可以实现RSocket和Dubbo直接相互调用。
+主要提升点有以下：
+
+* 删除了反射相关的代码，RSocket支持的Java版本是1.8+，而且反射操作影响性能。
+* 使用Hessian标准的Serializer扩展，也就是META-INF/hessian/serializers中添加自定义Serializer
+* 添加了Optional支持
 
 
