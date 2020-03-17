@@ -27,4 +27,12 @@ RSocket已经支持单个Payload的数据编码设置，你可以参考 [Stream 
 * 使用Hessian标准的Serializer扩展，也就是META-INF/hessian/serializers中添加自定义Serializer
 * 添加了Optional支持
 
+如果你在使用Joda Time，我们建议你切换到Java 8 Time或者扩展Joda Time对应的Serializer，Hessian会自动进行加载。
+
+我看到有同学反馈Emoji的问题，测试中4个字节的Emoji支持没有问题的。
+
+```
+private String emojiBear = "我是🐻";
+```
+
 
