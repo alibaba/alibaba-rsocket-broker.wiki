@@ -30,6 +30,7 @@ RSocket已经支持单个Payload的数据编码设置，你可以参考 [Stream 
 还进行了其他方面的一些测试，仅供参考：
 
 * 如果你在使用Joda Time，我们建议你切换到Java 8 Time或者扩展Joda Time对应的Serializer，Hessian会自动进行加载。
+* 对于使用Kotlin的同学来说，我们建议你自行扩展Hessian支持，如Range、Pair、Triple等等。
 * 我看到有同学反馈Emoji的问题，测试中4个字节的Emoji支持没有问题的。
 
 ```
