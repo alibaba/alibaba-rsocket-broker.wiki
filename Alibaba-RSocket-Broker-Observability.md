@@ -16,6 +16,13 @@ scrape_configs:
       - targets: ['broker_ip:9997']
 ```
 
+如果你要采集各个应用的Metrics，你不需要让Prometheus去连接对应应用的REST API接口，有某些情况下，有可能Prometheus访问不到应用实例，如应用实例部署Edge端等。
+你可以通过Broker提供的Metrics采集API来获取应用的Metrics信息，URL如下
+
+```
+curl http://localhost:9998/metrics/b739c100-9c4c-4eac-96fd-00821716fedb
+```
+
 更多关于Micrometer的Prometheus和Grafana集成，请参考Micrometer Prometheus文档 http://micrometer.io/docs/registry/prometheus
 
 这里列举一下默认的一些metrics项：
