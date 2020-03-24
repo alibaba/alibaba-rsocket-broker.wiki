@@ -28,7 +28,11 @@ scrape_configs:
 
 RSocket Broker默认提供了快速生成Prometheus file_sd_configs需要的json数据格式，
 你只需要将 http://localhost:9998/metrics/prometheus/broker/targets 的内容保存为alibaba-rsocket-brokers.json就可以啦。
-你只需要创建一个cron tab，定期访问上述URL然后刷新json文件内容就可以啦。
+你只需要创建一个cron tab，定期访问上述URL然后刷新json文件内容就可以啦。crontab规则参考 https://crontab.guru/
+
+```
+*/5 * * * * root curl -o /etc/prometheus/alibaba-rsocket-apps.json http://broker-ip-here:9998/metrics/prometheus/app/targets
+```
 
 同样的道理，如果你要采集所有连接到Broker上应用的metrics信息，配置如下：
 
