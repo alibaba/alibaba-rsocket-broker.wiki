@@ -16,12 +16,39 @@ scrape_configs:
       - targets: ['broker_ip:9997']
 ```
 
-如果你要采集各个应用的Metrics，你不需要让Prometheus去连接对应应用的REST API接口，有某些情况下，有可能Prometheus访问不到应用实例，如应用实例部署Edge端等。
-你可以通过Broker提供的Metrics采集API来获取应用的Metrics信息，URL如下
+还有一种简单的方式就是使用file_sd_configs，样例如下：
 
+```yaml
+scrape_configs:
+  - job_name: 'alibaba-rsocket-broker'
+    file_sd_configs:
+    - files:
+      - 'alibaba-rsocket-brokers.json'
 ```
-curl http://localhost:9998/metrics/b739c100-9c4c-4eac-96fd-00821716fedb
+
+RSocket Broker默认提供了快速生成Prometheus file_sd_configs需要的json数据格式，
+你只需要将 http://localhost:9998/metrics/prometheus/broker/targets 的内容保存为alibaba-rsocket-brokers.json就可以啦。
+你只需要创建一个cron tab，定期访问上述URL然后刷新json文件内容就可以啦。
+
+同样的道理，如果你要采集所有连接到Broker上应用的metrics信息，配置如下：
+
+```yaml
+scrape_configs:
+- job_name: 'alibaba-rsocket-apps'
+  file_sd_configs:
+  - files:
+    - 'alibaba-rsocket-apps.json'
 ```
+
+对应的json数据URL为 http://localhost:9998/metrics/prometheus/app/targets
+
+*注意:*  RSocket Broker的Metrics采集机制有些不同，它并不要求应用通过HTTP暴露metrics REST API，而是通过RSocket的对等通讯机制实现的。
+当Prometheus发起一个Metrics HTTP pull请求给broker后，broker发起一个metrics采集的request给连接的应用实例，然后应用返回对应的Prometheus文本，然后在返回给Prometheus。
+这种机制的好处有以下几点：
+
+* 应用无需HTTP暴露，这样更安全更简单
+* 更能适应复杂的网络：如果你的Prometheus在云端，而应用部署在Edge端或者办公室等，云端可能无法访问这些应用，而通过RSocket Broker，无论应用在哪里，都能采集metrics。
+* 简单高效：Prometheus只需要跟踪几台broker就可以，网络性能都非常容易做到。
 
 更多关于Micrometer的Prometheus和Grafana集成，请参考Micrometer Prometheus文档 http://micrometer.io/docs/registry/prometheus
 
