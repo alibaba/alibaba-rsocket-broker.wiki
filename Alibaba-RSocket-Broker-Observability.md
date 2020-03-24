@@ -23,7 +23,8 @@ scrape_configs:
   - job_name: 'alibaba-rsocket-broker'
     file_sd_configs:
     - files:
-      - 'alibaba-rsocket-brokers.json'
+      # http://localhost:9998/metrics/prometheus/broker/targets
+      - '/etc/prometheus/alibaba-rsocket-brokers.json'
 ```
 
 RSocket Broker默认提供了快速生成Prometheus file_sd_configs需要的json数据格式，
@@ -41,10 +42,11 @@ scrape_configs:
 - job_name: 'alibaba-rsocket-apps'
   file_sd_configs:
   - files:
-    - 'alibaba-rsocket-apps.json'
+    # http://localhost:9998/metrics/prometheus/app/targets
+    - '/etc/prometheus/alibaba-rsocket-apps.json'
 ```
 
-对应的json数据URL为 http://localhost:9998/metrics/prometheus/app/targets
+样例demo请参考： https://github.com/alibaba/alibaba-rsocket-broker/tree/master/alibaba-broker-server/src/main/config
 
 *注意:*  RSocket Broker的Metrics采集机制有些不同，它并不要求应用通过HTTP暴露metrics REST API，而是通过RSocket的对等通讯机制实现的。
 当Prometheus发起一个Metrics HTTP pull请求给broker后，broker发起一个metrics采集的request给连接的应用实例，然后应用返回对应的Prometheus文本，然后在返回给Prometheus。
