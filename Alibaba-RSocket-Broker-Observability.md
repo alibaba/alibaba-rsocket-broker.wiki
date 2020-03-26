@@ -76,13 +76,14 @@ Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统
 
 ### Tracing
 RSocket在协议设计上，已经考虑到对Tracing的支持，可以参考 https://github.com/rsocket/rsocket/blob/master/Extensions/Tracing-Zipkin.md
-Alibaba RSocket Broker也对添加了TracingMetadata，考虑到性能的一些问题，这一特性还没有被内置。 接下来我们会通过Adapter方式进行扩展。
+Alibaba RSocket Broker目前也添加了对Tracing的支持。 如果你使用了Spring Cloud的spring-cloud-starter-zipkin，alibaba rsocket starter会默认适配。  
+工作的原理也很简单： Reactor的context会包含Brave的TraceContext，而TraceContext信息会被转换为TraceMetadata，一直传递给broker，然后到调用方。
 
 目前的一些工作：
 
 * Zipkin Server With RSocket Collector:  通过RSocket fireAndForget完成span的采集。目前的方案是Spring Boot 2.2.x + @EnableZipkinServer + Spring RSocket https://github.com/linux-china/zipkin-rsocket-server
 * Zipkin Sender RSocket实现，这个并不是什么问题。 可能需要提供一个ZipkinService，这样任何应用都可以通过RSocket Broker完成span发送，而不用关注Zipkin Server在哪里。 https://github.com/linux-china/zipkin-sender-rsocket
-* Brave对接代码完成 https://github.com/openzipkin/brave/tree/master/brave
+* Brave的TraceContext和RSocket Trace Metadata对接： 已经完成
 
 希望通过这些调整能够将Tracing整合到Broker，同时不影响Broker的性能，于此同时Zipkin服务RSocket化，应用不用进行Zipkin相关的配置。
 
