@@ -67,8 +67,10 @@ scrape_configs:
 * Utilization: JVM
 * Saturation: 主要是RSocket的消息发送队列和等待返回队列
 
+当然Reactor和Micrometer都提供了非常多框架的Metrics集成，你可以自行扩展。
+
 ### 日志支持
-Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统也提供了对应的Logback、Log4j和Spring Boot的支持，大家可以自行参考日志系统对应的开发文档。  
+Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统也提供了对应的Logback、Log4j和Spring Boot的支持，大家可以自行参考日志系统对应的开发文档。
 这里列举一些接入案例供大家参考：
 
 * 在spring boot中三分钟上手阿里云日志服务Log Service: https://neatlifecoco.com/15589619730811.html
