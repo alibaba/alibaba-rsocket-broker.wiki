@@ -73,12 +73,28 @@ request_stream: Flux<Result> methodName(params)
 ```
 
 ###  Channel
-Channel是双向通讯，所以你需要给Responder传一个Flux参数，而且只能有一个参数，如下：
+Channel是双向通讯，就RSocket这个场景中，有四个函数签名方式，如下：
+
+* 在双向通讯中，有时第一个消息非常重要，根据第一个消息参数才能决定返回Flux如何构建，如下：
+
+```
+Flux<Result> methodName(Object param1, Flux<Object> flux);
+```
+
+* 无首参数型
 
 ```
 Flux<Result> methodName(Flux<Object> flux);
 
 ```
+
+* 返回值为Mono，你也可以理解为stream/request，考虑到首参类型，有以下两种：
+
+```
+Mono<Result> methodName(Object param1, Flux<Object> flux);
+Mono<Result> methodName(Flux<Object> flux);
+```
+
 
 考虑到channel通讯是第一个数据通常有一定的业务含义，所以你还可以使用以下方式：
 
