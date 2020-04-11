@@ -6,16 +6,16 @@ Spring社区也提供对Kotlin的支持，Spring WebFlux默认支持Kotlin Corou
 @RequestMapping("/kt")
 class CoroutineController {
     @Autowired
-    private lateinit var userKotlinService: UserKotlinService;
+    private lateinit var userKotlinService: UserKotlinService
 
     @GetMapping("/hello")
     suspend fun hello(): String {
         return "Hello " + userKotlinService.getNickById(1)
     }
 
-    @GetMapping("/flow")
-    fun flow(): Flow<String> {
-        return userKotlinService.getAllNames()
+    @GetMapping("/stream1")
+    fun stream1(): Flow<String> {
+        return userKotlinService.findNamesByType(1)
     }
 }
 ```
@@ -24,17 +24,19 @@ class CoroutineController {
 
 * 首先创建一个RSocket服务接口，添加对应的suspend关键字或Flow返回类型，如下:
 
-
 ```kotlin
 interface UserKotlinService {
-    suspend fun getOwner(): String
+    //FNF: suspend with Unit return
+    suspend fun job1()
 
+    //Request/Response
     suspend fun getNickById(id: Int): String
 
-    fun getAllNames(): Flow<String>
-
+    //Request/Stream
     fun findNamesByType(type: Int): Flow<String>
 
+    //channel: Flow as param and return type 
+    fun findNamesByIdFlow(idFlow: Flow<Int>): Flow<String>
 }
 ```
 
@@ -44,20 +46,22 @@ interface UserKotlinService {
 @Service
 @RSocketService(serviceInterface = UserKotlinService::class)
 class UserKotlinServiceImpl : UserKotlinService {
-    override suspend fun getOwner(): String {
-        return "leijuan"
+    override suspend fun job1() {
+        println("job1")
     }
 
     override suspend fun getNickById(id: Int): String {
         return "nick: $id"
     }
 
-    override fun getAllNames(): Flow<String> {
-        return arrayOf("first", "second").asFlow()
-    }
-
     override fun findNamesByType(type: Int): Flow<String> {
         return arrayOf("first", "second", "type: $type").asFlow();
+    }
+
+    override fun findNamesByIdFlow(idFlow: Flow<Int>): Flow<String> {
+        return idFlow.map {
+            "nick: $it"
+        }
     }
 }
 ```
