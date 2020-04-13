@@ -44,5 +44,31 @@ rsocket.metadata.developer=leijuan
 
 *注意:* 目前endpoint并不支持多个规则的处理逻辑，如多个元信息匹配，在使用的时候注意一下。
 
+# Spring RSocket标准路由
+
+Spring RSocket使用的是RSocket的标准路由规范，这个和RSocket Broker都是兼容的，如果你要使用Spring RSocket的RSocketRequester，你可以进行如下设置:
+
+```
+    @Bean
+    public RSocketRequester rsocketRequester(UpstreamManager upstreamManager) {
+        LoadBalancedRSocket loadBalancedRSocket = upstreamManager.findBroker().getLoadBalancedRSocket();
+        RSocketStrategies rSocketStrategies = RSocketStrategies.builder()
+                .encoder(new HessianEncoder())
+                .decoder(new HessianDecoder())
+                .build();
+        return RSocketRequester.wrap(loadBalancedRSocket,
+                MimeType.valueOf("application/x-hessian"),
+                MimeType.valueOf("message/x.rsocket.composite-metadata.v0"),
+                rSocketStrategies);
+    }
+```
+
+然后你直接使用Spring RSocket相关标准接口即可：
+
+```
+Mono<User> user = requester.route("com.alibaba.user.UserService.findById").data(id).retrieveMono(User.class);
+
+```
+
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
