@@ -121,6 +121,42 @@ class UserKotlinServiceImpl : UserKotlinService {
     </dependencyManagement>
 ```
 
+# Kotlin serialization
+
+如果你想使用Kotlin serialization进行Json、Protobuf或Cbor的序列化，这个RSocket Broker也是支持的。
+
+* 创建对应的data class，你需要添加 @Serializable 这个Annotation
+```
+@Serializable
+data class Data(val a: Int, val b: String = "42")
+```
+
+* 添加对应的的依赖，如下：
+
+```
+<dependency>
+   <groupId>com.fasterxml.jackson.module</groupId>
+   <artifactId>jackson-module-kotlin</artifactId>
+</dependency>
+<dependency>
+   <groupId>org.jetbrains.kotlinx</groupId>
+   <artifactId>kotlinx-serialization-runtime</artifactId>
+   <version>0.20.0</version>
+</dependency>
+<dependency>
+   <groupId>org.jetbrains.kotlinx</groupId>
+   <artifactId>kotlinx-serialization-protobuf</artifactId>
+   <version>0.20.0</version>
+</dependency>
+<dependency>
+   <groupId>org.jetbrains.kotlinx</groupId>
+   <artifactId>kotlinx-serialization-cbor</artifactId>
+   <version>0.20.0</version>
+</dependency>
+```
+
+更多信息请访问： https://github.com/Kotlin/kotlinx.serialization
+
 # References
 
 * Kotlin Coroutines: https://kotlinlang.org/docs/reference/coroutines-overview.html
