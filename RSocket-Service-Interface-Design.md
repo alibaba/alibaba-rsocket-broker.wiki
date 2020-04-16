@@ -180,4 +180,10 @@ default Mono<Long> saveAvatar(Long id, File avatar) {
 
 Alibaba RSocket默认支持Interface default method，不需要什么额外设置。
 
+### RSocketRemoteServiceBuilder 和 @ServiceMapping优先级问题
+我们知道RSocketRemoteServiceBuilder和@ServiceMapping都可以定义一些RSocket服务对应的元信息，如group, version, endpoint, service name等，
+如果RSocketRemoteServiceBuilder和@ServiceMapping同时定义了这些元信息，那就会出现冲突，那么该如何处理？ 在目前的逻辑中，
+RSocketRemoteServiceBuilder对group, version和endpoint这三者有最高的优先权，而@ServiceMapping对其他元信息具有最好的优先权，
+这个考虑主要是group, version和endpoint这三者和Ops和程序运行的环境相关联，所以拥有最高的优先权，而其他如service name, en/decoding等这些和代码相关连，
+那么编写代码的开发者定义在代码内的@ServiceMapping就具有最高的优先权，而服务的调用方通常不太了解这些细节，即便一些配置错误，也不应该影响到服务的调用。
 
