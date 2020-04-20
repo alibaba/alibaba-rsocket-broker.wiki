@@ -23,6 +23,8 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 详细信息，请参考 [BinaryRoutingMetadata](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/alibaba-rsocket-core/src/main/java/com/alibaba/rsocket/metadata/BinaryRoutingMetadata.java)
 
 
+目前hashcode的算法为MurmurHash3，各种语言都有对应的实现，请注意默认的DEFAULT_SEED为104729，确保不同语言生成的hashcode是一致的。
+
 目前RSocket Broker同时支持两套路由策略，这样可以保证注入Spring RSocket、HTTP Gateway等都能顺利接入。
 
 ### Endpoint说明
