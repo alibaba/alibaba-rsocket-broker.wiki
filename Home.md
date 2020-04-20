@@ -33,3 +33,5 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * 阿里雷卷：Reactive 基金会的成立将对开发方式带来哪些影响？ https://www.infoq.cn/article/PFjVRogo9wG0sWD03NlK
 * 专访阿里雷卷：为什么 Reactive 会突然受到了关注？ https://www.infoq.cn/article/NTxOsxyL7s1RXfSeIved
 * Reactive 架构升级实践——淘宝全站业务的全异步流式架构升级 https://www.infoq.cn/article/C7FELEXrRfKDVV88Nfub
+* Linux Foundation press release: https://www.linuxfoundation.org/press-release/2019/09/the-reactive-foundation-launches-to-support-next-phase-of-software-architecture/
+* Techcrunch on Reactive foundation: https://techcrunch.com/2019/10/15/with-alibaba-pivotal-and-lightbend-on-board-reactive-flexes-its-roi-muscle-in-microservices-world/
