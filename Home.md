@@ -6,7 +6,6 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 
 * 开发环境设置: [Development Setup](Development-Setup)
 * Alibaba RSocket Broker的可观测性: [Alibaba RSocket Broker Observability](Alibaba-RSocket-Broker-Observability)
-* 云原生和RSocket: [Cloud Native with RSocket](Cloud-Native-with-RSocket)
 * 自定义数据序列化格式: [Customized Encoding](Customized-Encoding)
 * RSocket二进制和流式数据支持: [RSocket Binary](RSocket-Binary)
 * RSocket Broker和CloudEvents: [RSocket Broker CloudEvents](RSocket-Broker-CloudEvents)
@@ -19,6 +18,9 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * RSocket SDK负载均衡: [RSocket SDK LoadBalance](RSocket-SDK-LoadBalance)
 * Circuit Break & Back Pressure: [Circuit Break & Back Pressure](Circuit-Breaker-Back-Pressuire)
 * RSocket Kotlin Coroutines(协程)和异步Flow: [RSocket Kotlin Coroutines](RSocket-Kotlin-Coroutines)
+* 云原生和RSocket: [Cloud Native with RSocket](Cloud-Native-with-RSocket)
+* 服务网格Service Mesh: [Service Mesh with RSocket](Service-Mesh)
+
 
 ### 大事记
 
