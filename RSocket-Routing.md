@@ -28,21 +28,24 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 目前RSocket Broker同时支持两套路由策略，这样可以保证注入Spring RSocket、HTTP Gateway等都能顺利接入。
 
 ### Endpoint说明
-接入点是指请求方指定服务处理的目标服务器，如IP、服务ID、或者服务元信息。 在构建RSocket ServiceStub的RSocketRemoteServiceBuilder中你可以指定endpoint，典型支持如下：
+接入点是指请求方指定服务处理的目标服务器，如IP、服务ID或者服务元信息。 在构建RSocket ServiceStub的RSocketRemoteServiceBuilder中你可以指定endpoint，典型支持如下：
 
 ```properties
 ip=192.168.1.33
 uuid=xxxxxx
+partition:1
 ```
-这些值，你可以在RSocket控制台查找到。
 
-还有一种是基于元信息查找，如在RSocket服务端应用的application.properties文件包含RSocket metadata元信息，如下述开发者为lijuan:
+ip和uuid比较容易理解。 partition是处理数据级别分组的问题，如同样的UserService，如果你数据库设计采用了分库分表的设计，可能就有这个partition信息。
+所有这些信息，你可以在RSocket控制台查找到。
+
+还有一种是基于元信息查找，如在RSocket服务端应用的application.properties文件包含RSocket metadata元信息，如下述开发者为leijuan:
 
 ```properties
 rsocket.metadata.developer=leijuan
 ```
 
-那么你将endpoint调整"developer=leijuan"，就可以将请求路由到包含对应metadata的服务提供方。
+那么你将endpoint调整"developer=leijuan"，就可以将请求路由到包含对应metadata的服务提供方，方便你调试服务。
 
 *注意:* 目前endpoint并不支持多个规则的处理逻辑，如多个元信息匹配，在使用的时候注意一下。
 
@@ -69,7 +72,6 @@ Spring RSocket使用的是RSocket的标准路由规范，这个和RSocket Broker
 
 ```
 Mono<User> user = requester.route("com.alibaba.user.UserService.findById").data(id).retrieveMono(User.class);
-
 ```
 
 # References
