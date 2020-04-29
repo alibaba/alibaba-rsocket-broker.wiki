@@ -32,6 +32,7 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 
 ### 媒体报道
 
+* InfoQ2020年4月份软件架构和设计趋势报告: RSocket & Reactive Streams 列为创新者(Innovators) https://www.infoq.com/articles/architecture-trends-2020/
 * Linux 基金会宣布启动反应性基金会: https://www.infoq.cn/article/DFEBSouGtWabBTjzrWCt
 * 阿里雷卷：Reactive 基金会的成立将对开发方式带来哪些影响？ https://www.infoq.cn/article/PFjVRogo9wG0sWD03NlK
 * 专访阿里雷卷：为什么 Reactive 会突然受到了关注？ https://www.infoq.cn/article/NTxOsxyL7s1RXfSeIved
