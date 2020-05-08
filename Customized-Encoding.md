@@ -37,10 +37,10 @@ RSocket已经支持单个Payload的数据编码设置，你可以参考 [Stream 
 private String emojiBear = "我是🐻";
 ```
 
-* JDK 14的Records支持，这个没有问题，还是一样的写法
+* JDK 14的Records支持，这个没有问题，还是一样的写法，如果要添加Json序列化支持(Jackson)，需要添加对应的@JsonProperty，同时implements Serializable接口
 
 ```
-public record UserRecord(Integer id, String name) implements Serializable {
+public record UserRecord(@JsonProperty("id") Integer id, @JsonProperty("name") String name) implements Serializable {
 }
 ```
 
