@@ -7,7 +7,7 @@ Alibaba RSocket Broker的安全模型介绍。
 目前RSocket Broker支持的TLS规范为TLSv1.3和TLSv.1.2。 考虑到TLS代理的性能损失、内部部署的场景，默认TLS是不启用的。
 
 # JWT Token
-关于JWT的详细介绍，大家可以参考 https://jwt.io/
+关于JWT的详细介绍，大家可以参考官方站点 https://jwt.io/ ，DZone上的这篇文章也不错 [JWT Token: Lightweight, Token-Based Authentication](https://dzone.com/articles/jwt-token-lightweight-token-based-authentication)
 目前JWT Token的验证策略是RSA256，也就是使用RSA私钥负责生成JWT Token，使用RSA公钥负责验证JWT Token，这样可以避免中心化验证服务的性能瓶颈和复杂性，同时基于公钥验证不会有安全泄露风险。
 
 # Alibaba RSocket JWT token结构
