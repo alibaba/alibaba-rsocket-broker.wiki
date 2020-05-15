@@ -77,6 +77,7 @@ Spring Boot支持使用logback或者log4j进行日志记录，不少日志系统
 * Logback JSON encoder and appenders: https://github.com/logstash/logstash-logback-encoder
 
 关于Spring Boot的logging特性，请访问： [Spring Boot features logging](https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#boot-features-logging)
+如果你使用ElasticSearch Stack，你可以参考这个演讲: https://xeraa.net/talks/logging-in-spring-boot-with-the-elastic-stack/
 
 ### Tracing
 RSocket在协议设计上，已经考虑到对Tracing的支持，可以参考 https://github.com/rsocket/rsocket/blob/master/Extensions/Tracing-Zipkin.md
