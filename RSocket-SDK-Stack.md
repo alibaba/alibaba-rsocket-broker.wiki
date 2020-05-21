@@ -29,10 +29,10 @@ public class DynamicInvocationHandler implements InvocationHandler {
 * JavaScript Proxy对象
 
 ```
-function constructInvocationHandler(obj) {
+function constructInvocationHandler(options) {
     let handler = {
         get(target, methodName) {
-            let serviceName = target.serviceMapping.serviceName;
+            let serviceName = options.serviceName;
             return (...args) => {
                 console.log(serviceName)
                 console.log(methodName)
@@ -40,7 +40,25 @@ function constructInvocationHandler(obj) {
             }
         }
     };
-    return new Proxy(obj, handler);
+    return new Proxy({}, handler);
+}
+```
+
+* TypeScript Proxy机制:
+
+```typescript
+function constructInvocationHandler<T>(options: any): T {
+    let handler = {
+        get(target:any, methodName:string) {
+            return (...args:any[]) => {
+                console.log(options.serviceName)
+                console.log(methodName)
+                console.log(args);
+                return "good"
+            }
+        }
+    };
+    return new Proxy({}, handler);
 }
 ```
 
