@@ -45,6 +45,16 @@ broker会根据一定的优先级通知应用，目前的策略就是先通知�
 * 在集群的例行发布更新时，种子服务器要分批发布
 * 种子服务器承担的额外功能：配置推送、事件广播等
 
+# 监听端口号
+对于一个集群来说，通常都会涉及到两个端口号，一个是接受请求端口号，在RSocket
+Broker集群中为9999，另外一个是集群管理端口号，也就是集群内部服务器节点之间相互通讯的端口号,
+RSocket的Gossip管理方式中，该端口号为42254，确保各个节点之间的gossip通讯。整体如下：
+
+* tcp request port: 9999，负责接收RSocket请求
+* cluster gossip port: 42254，完成集群内部服务器间的Gossip通讯
+* Spring Boot management server port: 9997, Spring Boot的actuator端口号
+* http web request port: 9998，通过该Web监听端口号，可以以REST API方式访问RSocket服务，同时是Broker集群的Web管理控制台。
+
 
 
 
