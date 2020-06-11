@@ -26,6 +26,7 @@
 * [Java](https://github.com/rsocket/rsocket-java)
 * [Kotlin/Android](https://github.com/rsocket/rsocket-kotlin)
 * [JavaScript/Node.js](https://github.com/rsocket/rsocket-js)
+* [TypeScript/Deno](https://deno.land/x/rsocket)
 * [Python](https://github.com/rsocket/rsocket-py)
 * [Go](https://github.com/rsocket/rsocket-go)
 * [.Net](https://github.com/rsocket/rsocket-net)
