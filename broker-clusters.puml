@@ -1,0 +1,21 @@
+@startuml
+
+package "Top RSocket Cluster" #green {
+   [TopClusterNode1]
+}
+
+package "RSocket Cluster 1" #orange {
+ [Cluster1Node1] ..up.> [TopClusterNode1]: register services
+ [Cluster1Node2] ..up.> [TopClusterNode1]
+}
+
+package "RSocket Cluster 2" #lightblue {
+   [Cluster2Node1] ..up.> [TopClusterNode1]: register services
+   [Cluster2Node2] ..up.> [TopClusterNode1]
+}
+
+[App1] .left.> [TopClusterNode1]
+[App2] .up.> [Cluster1Node1]
+[App3] .up.> [Cluster2Node2]
+
+@enduml
