@@ -82,8 +82,10 @@ Mono<User> user = requester.route("com.alibaba.user.UserService.findById").data(
 ```
 
 # 粘滞会话(Sticky Session)
-Sticky Session在RSocket Broker场景下，客户端调用的某一Service接口时，一直会将service的请求发送给某一服务提供者，形成我们说的会话概念。
-在一些业务场景中，这以特性比较重要，如下：
+Sticky Session是指客户端的请求始终由某一服务提供者处理，不会做在多个服务提供者随机分发。
+Sticky Session在RSocket Broker场景下，是指客户端调用的一个service的所有API请求始终由某一服务提供者处理，不会做在多个服务提供者随机分发，从而形成Service Sticky Session概念。
+
+在一些业务场景中，这一特性比较重要，如下：
 
 * 分拆数据发送的场景： 客户端将数据分拆，然后以多个需求发送给服务方，但是希望是同一服务方，这样方便数据处理
 * 多次操作的一致性：如果你一个调用链，涉及到多个操作，希望这些操作都会被同一服务提供方处理，方便做一些如JVM缓存，就比较合适
