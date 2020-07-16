@@ -90,5 +90,7 @@ Sticky Session在RSocket Broker场景下，客户端调用的某一Service接口
 
 Sticky session的信息保存在长连接对象上，能保证service调用一致性。 另外不同的连接会绑定到不同的服务提供方，所以不用担心负载均衡不均的问题。
 
+*注意*: sticky session是基于service接口级别的，如果你要保证几个method调用形成调用链，由一个服务提供方处理，请将这些接口都放在同一个Service接口下。
+
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
