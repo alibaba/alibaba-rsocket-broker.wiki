@@ -94,5 +94,20 @@ Sticky session的信息保存在长连接对象上，能保证service调用一�
 
 *注意*: sticky session是基于service接口级别的，如果你要保证几个method调用形成调用链，由一个服务提供方处理，请将这些接口都放在同一个Service接口下。
 
+使用也比较简单，如果使用RSocketRemoteServiceBuilder构建RSocketService，可以调用sticky方法，如下：
+
+```
+    @Bean
+    public UserService userService(UpstreamManager upstreamManager) {
+        return RSocketRemoteServiceBuilder
+                .client(UserService.class)
+                .sticky(true)
+                .upstreamManager(upstreamManager)
+                //.endpoint("ip:192.168.1.2") //for testing
+                .build();
+    }
+```
+
+如果你是服务编写这，你只需在服务接口上添加 @ServiceMapping annotation， @ServiceMapping 上包含对应的sticky配置
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
