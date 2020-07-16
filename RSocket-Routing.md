@@ -108,6 +108,7 @@ Sticky session的信息保存在长连接对象上，能保证service调用一�
     }
 ```
 
-如果你是服务编写这，你只需在服务接口上添加 @ServiceMapping annotation， @ServiceMapping 上包含对应的sticky配置
+如果你是服务编写这，你只需在服务接口上添加 @ServiceMapping annotation， @ServiceMapping 上包含对应的sticky配置。
+
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
