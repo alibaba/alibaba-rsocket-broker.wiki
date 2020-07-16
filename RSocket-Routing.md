@@ -22,6 +22,12 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 考虑到使用文本解析比较消耗性能，所以针对broker场景设计了一个Binary Routing，将路由文本进行hashcode化，然后基于hashcode的int值进行逻辑判断，这样就免去在broker上的RSocket协议解析，做到性能机制。
 详细信息，请参考 [BinaryRoutingMetadata](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/alibaba-rsocket-core/src/main/java/com/alibaba/rsocket/metadata/BinaryRoutingMetadata.java)
 
+BinaryRoutingMetadata主要包括四个部分：
+
+* service id: 处理服务路由
+* handler id: 处理服务调用
+* flags: 路由打标信息，如sticky等
+* service routing text: 原始的路由文本信息，方便调试
 
 目前hashcode的算法为MurmurHash3，各种语言都有对应的实现，请注意默认的DEFAULT_SEED为104729，确保不同语言生成的hashcode是一致的。
 
@@ -29,10 +35,11 @@ group和service之间用感叹号分隔，服务和version之间以冒号分隔�
 
 ### Endpoint说明
 接入点是指请求方指定服务处理的目标服务器，如IP、服务ID或者服务元信息。 在构建RSocket ServiceStub的RSocketRemoteServiceBuilder中你可以指定endpoint，典型支持如下：
+*注意：* tag的key和value使用冒号分隔，而不是等号，这个要注意一下
 
 ```properties
-ip=192.168.1.33
-uuid=xxxxxx
+ip:192.168.1.33
+uuid:xxxxxx
 partition:1
 ```
 
@@ -45,7 +52,7 @@ ip和uuid比较容易理解。 partition是处理数据级别分组的问题，�
 rsocket.metadata.developer=leijuan
 ```
 
-那么你将endpoint调整"developer=leijuan"，就可以将请求路由到包含对应metadata的服务提供方，方便你调试服务。
+那么你将endpoint调整"developer:leijuan"，就可以将请求路由到包含对应metadata的服务提供方，方便你调试服务。
 
 *注意:* 目前endpoint并不支持多个规则的处理逻辑，如多个元信息匹配，在使用的时候注意一下。
 
@@ -73,6 +80,15 @@ Spring RSocket使用的是RSocket的标准路由规范，这个和RSocket Broker
 ```
 Mono<User> user = requester.route("com.alibaba.user.UserService.findById").data(id).retrieveMono(User.class);
 ```
+
+# 粘滞会话(Sticky Session)
+Sticky Session在RSocket Broker场景下，客户端调用的某一Service接口时，一直会将service的请求发送给某一服务提供者，形成我们说的会话概念。
+在一些业务场景中，这以特性比较重要，如下：
+
+* 分拆数据发送的场景： 客户端将数据分拆，然后以多个需求发送给服务方，但是希望是同一服务方，这样方便数据处理
+* 多次操作的一致性：如果你一个调用链，涉及到多个操作，希望这些操作都会被同一服务提供方处理，方便做一些如JVM缓存，就比较合适
+
+Sticky session的信息保存在长连接对象上，能保证service调用一致性。 另外不同的连接会绑定到不同的服务提供方，所以不用担心负载均衡不均的问题。
 
 # References
 Routing Metadata Extension: https://github.com/rsocket/rsocket/blob/master/Extensions/Routing.md
