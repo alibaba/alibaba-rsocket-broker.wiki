@@ -28,6 +28,8 @@ public class DynamicInvocationHandler implements InvocationHandler {
 
 * JavaScript Proxy对象
 
+更详细的介绍可参考： Why Proxy is a Gem in JavaScript? https://medium.com/javascript-in-plain-english/why-proxies-in-javascript-are-fantastic-db100ddc10a0
+
 ```
 function constructInvocationHandler(options) {
     let handler = {
