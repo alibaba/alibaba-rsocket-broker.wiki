@@ -99,7 +99,6 @@ class PythonInvocationHandler(object):
 
 更多语言的Proxy实现机制介绍在这里： https://rosettacode.org/wiki/Respond_to_an_unknown_method_call
 
-### Todo
+### 参考
 
-* RSocket SDK for PHP based on ReactPHP
-* RSocket C SDK for IoT
+* RSocket对Top 20编程语言的支持：http://rsocketbyexample.info/top20/index.html
