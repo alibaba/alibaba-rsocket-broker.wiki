@@ -17,6 +17,7 @@ Package规划的好，在某种程度上我们可以基于package进行一定的
 
 # Interface Service
 这个是标准的Java Interface即可，你只需要标准的Java规范编写即可，这里一定要注意Service Name要求大写开头。
+另外Alibaba RSocket Broker竭力鼓励你采用[Microservice API Patterns](https://microservice-api-patterns.org/) 我们也在向这方面靠拢。
 
 :no_entry_sign: 切忌不同的应用发布package和service name都相同的服务。
 
