@@ -105,3 +105,5 @@ Alibaba RSocket Broker目前也添加了对Tracing的支持。 如果你使用�
 
 * RSocketInterceptor: 通过ResponderPlugin，拦截RSocket，解析TracingMetadata完成trace。
 
+### Java Flight Recorder
+Java 14提供了非常便捷的JFR API，可以进行实时的数据监控，相关的实现可以参考 https://github.com/linux-china/jfr-rsocket
