@@ -24,10 +24,8 @@
 在树状的多集群结构中，我们需要设置upstream.clusters信息，这个和rsocket.brokers设置差不多，但是这样还有一些问题：
 
 ##### upstream集群的负载均衡
-upstream.clusters中有多个IP，所以复用LoadBalancedRSocket就可以
+upstream.clusters中有多个IP，所以复用LoadBalancedRSocket就可以。
 
 ##### 服务暴露
 各个子集群需要向中心集群注册自己能提供的服务。 子集群本身就维护着非常多的服务，并不是所有的服务都要想中心注册，
 只有那些包含global的label的服务才会向中心注册，通过监听服务上下线时间，然后向upstream clusters发送ServicesExposedEvent时间就可以。
-
-
