@@ -31,6 +31,10 @@ BinaryRoutingMetadata主要包括四个部分：
 
 目前hashcode的算法为MurmurHash3，各种语言都有对应的实现，请注意默认的DEFAULT_SEED为104729，确保不同语言生成的hashcode是一致的。
 
+* JS: https://www.npmjs.com/package/murmurhash3
+* Rust: https://docs.rs/crate/murmurhash3 可以为Deno提供TS API支持
+* Python: https://pypi.org/project/mmh3/
+
 目前RSocket Broker同时支持两套路由策略，这样可以保证注入Spring RSocket、HTTP Gateway等都能顺利接入。
 
 ### Endpoint说明
