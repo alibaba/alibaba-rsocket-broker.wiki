@@ -26,6 +26,39 @@ JWT Payload的元素信息：
 * "roles" (Roles): 角色列表，如"external", "partner", "internal", "vip", "admin"等，这个和安全认证中的role是一样的
 * "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等。
 
+# 获取RSocket Requester的IP地址
+在某些场景下，我们想在RSocket鉴权的时候，验证对方的IP地址，如是否在IP白名单内，从而保证一定的安全性。 在RSocket Java 1.1.0版本，
+DuplexConnection提供了remoteAddress()方法，你只需要通过鉴权时的requester对象的connection字段就可以就可以拿到连接方的IP地址。
+下述代码中的FieldUtils类来自Apache commons-lang3。 样例如下：
+
+```
+public Mono<RSocket> createResponder(ConnectionSetupPayload setupPayload, RSocket requester) {
+        //CompositeMetadata compositeMetadata = new CompositeMetadata(setupPayload.metadata(), false);
+        //security authentication
+        try {
+            DuplexConnection connection = (DuplexConnection) FieldUtils.readField(requester, "connection", true);
+            InetSocketAddress remoteAddress = (InetSocketAddress) connection.remoteAddress();
+        } catch (Exception ignore) {
+
+        }
+        SimpleResponderImpl handler = new SimpleResponderImpl(setupPayload, requester);
+        return Mono.just(handler);
+    }
+```
+
+当然你也可以通过RSocket的plugin机制，来验证连接方的远程IP地址，如下：
+
+```
+   RSocketServer.create()
+                .acceptor(responderFactory.responder())
+                .interceptors(registry -> {
+                    registry.forConnection((type, duplexConnection) -> {
+                        //check remote address
+                        return duplexConnection;
+                    });
+                })
+```
+
 # 常见案例
 
 ### 内部的安全保证
