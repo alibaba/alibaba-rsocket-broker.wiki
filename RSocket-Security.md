@@ -1,5 +1,9 @@
 Alibaba RSocket Broker的安全模型介绍。RSocket Broker采用零信任架构方案，如要求所有的接入应用都要经过验证，JWT token设计上增加授权信息等。
 
+* 安全访问控制: 对所有连接到RSocket Broker的应用必须经过认证、授权和加密
+* 无边界设计: RSocket Broker并不会对从特定网络来的连接进行特殊处理，与应用能获得的服务没有关系，完全是基于身份控制
+* 上下文感知: 根据应用接入时的网络环境或设备的了解，来授予所获得的服务，这个目前并没有实现，但是可以通过RSocket Broker后台进行干预
+
 # TLS + JWT Token
 目前RSocket Broker的安全策略主要源自TLS和JWT Token。其中TLS主要负责通讯的加密，而连接认证则是基于JWT Token，力求保证每一个新建的连接都是被验证的。
 
