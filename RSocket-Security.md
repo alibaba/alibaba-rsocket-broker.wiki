@@ -75,7 +75,7 @@ public Mono<RSocket> createResponder(ConnectionSetupPayload setupPayload, RSocke
 你可以将该服务对应的token中的service account设置为UserPrivacy，其他应用如果想访问这些服务，在申请token的时候，JWT Token中的sas值可能就为"default,UserPrivacy"，表示该应用可以访问会员的敏感服务。
 而普通应用，由于服务账号中并没有包含"UserPrivacy"，所以不能访问会员的敏感服务，做到非常好的安全保障。
 
-### 多租户场景
+### 服务多租户业务场景
 JWT中包含orgs字段，标明应用所说的机构信息，根据该信息，可以做到机构内服务和外部隔离。 如果你需要将某一应用开放给其他机构访问，需要机构ID和Service Account两者配合。
 
 * 包含共有的机构ID，如Token中的orgs都包含"alibaba"这个机构ID
