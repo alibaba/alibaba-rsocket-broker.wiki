@@ -28,7 +28,7 @@ JWT Payload的元素信息：
 * "orgs" (organizations): JWT Token所属的机构ID，可以为多个，逗号分隔。 机构ID主要使用在多租户场景，不同的机构ID之间的服务不能相互调用。如果两个机构之间需要相互调用，请包含共同的机构ID，如"alibaba,taobao", "alibaba,alipay"，这样可以保证两个机构之间可以通讯。
 * "sas" (Service Accounts): 应用的服务账户列表，这个和K8S的Service Account机制一样，同一个Service Account下的应用可以相互通讯，缺失名称为default。注意: 即便机构ID相同，service account还必须相同，这样才可以通讯。多个服务账号名称之间都好分隔。
 * "roles" (Roles): 角色列表，如"external", "partner", "internal", "vip", "admin"等，这个和安全认证中的role是一样的
-* "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等。
+* "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等权限点，当然也可以为"com.example.UserService"等服务接口.
 
 在JWT Token的信息中，认证是没有问题的，考虑得到实际的安全场景，原则上还要求添加授权信息，如角色列表和权限列表。
 
@@ -84,3 +84,7 @@ JWT中包含orgs字段，标明应用所说的机构信息，根据该信息，�
 ### 服务内的特定权限操作
 
 如果你的服务是开放给所有的应用调用的，但是你希望一些服务是提供给运维或者CRM的，这个时候，你可以给对应的Token添加roles或者authorities，这样只有授权的应用才可以调用这些服务。
+
+# 参考
+
+* Zero Trust Architecture: NIST Special Publication 800-207 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
