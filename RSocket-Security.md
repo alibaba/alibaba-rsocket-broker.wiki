@@ -1,8 +1,10 @@
 Alibaba RSocket Broker的安全模型介绍。RSocket Broker采用零信任架构方案，如要求所有的接入应用都要经过验证，JWT token设计上增加授权信息等。
 
-* 安全访问控制: 对所有连接到RSocket Broker的应用必须经过认证、授权和加密
-* 无边界设计: RSocket Broker并不会对从特定网络来的连接进行特殊处理，与应用能获得的服务没有关系，完全是基于身份控制
+* 安全访问控制: 对所有连接到RSocket Broker的应用必须经过认证、授权和加密，每一次服务请求，都需要经过再次验证，没有信任连接。
+* 无边界设计: RSocket Broker并不会对从特定网络来的连接进行特殊处理，与应用能获得的服务没有关系，完全是基于身份控制。但是你可以添加plugin进行来源认证。
 * 上下文感知: 根据应用接入时的网络环境或设备的了解，来授予所获得的服务，这个目前并没有实现，但是可以通过RSocket Broker后台进行干预
+* 资源管控：在RSocket Broker的设计中， 资源主要是指：1. 接入到Broker的应用  2. 注册到Broker的服务，所以访问这两者都需要经过认证，实际的业务场景中，多是基于发布的服务。
+* 安全审计：所有的连接创建、服务请求等，都可以以日志或者事件方式记录，方便其他安全系统对接进行安全审计。
 
 # TLS + JWT Token
 目前RSocket Broker的安全策略主要源自TLS和JWT Token。其中TLS主要负责通讯的加密，而连接认证则是基于JWT Token，力求保证每一个新建的连接都是被验证的。
@@ -28,7 +30,7 @@ JWT Payload的元素信息：
 * "orgs" (organizations): JWT Token所属的机构ID，可以为多个，逗号分隔。 机构ID主要使用在多租户场景，不同的机构ID之间的服务不能相互调用。如果两个机构之间需要相互调用，请包含共同的机构ID，如"alibaba,taobao", "alibaba,alipay"，这样可以保证两个机构之间可以通讯。
 * "sas" (Service Accounts): 应用的服务账户列表，这个和K8S的Service Account机制一样，同一个Service Account下的应用可以相互通讯，缺失名称为default。注意: 即便机构ID相同，service account还必须相同，这样才可以通讯。多个服务账号名称之间都好分隔。
 * "roles" (Roles): 角色列表，如"external", "partner", "internal", "vip", "admin"等，这个和安全认证中的role是一样的
-* "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等权限点，当然也可以为"com.example.UserService"等服务接口.
+* "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等权限点，权限点可以来源于服务元信息的tags，当然也可以为"com.example.UserService"等服务接口.
 
 在JWT Token的信息中，认证是没有问题的，考虑得到实际的安全场景，原则上还要求添加授权信息，如角色列表和权限列表。
 
