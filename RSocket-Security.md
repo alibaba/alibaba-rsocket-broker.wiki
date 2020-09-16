@@ -12,7 +12,7 @@ Alibaba RSocket Broker的安全模型介绍。RSocket Broker采用零信任架�
 
 # JWT Token
 关于JWT的详细介绍，大家可以参考官方站点 https://jwt.io/ ，DZone上的这篇文章也不错 [JWT Token: Lightweight, Token-Based Authentication](https://dzone.com/articles/jwt-token-lightweight-token-based-authentication)
-目前JWT Token的验证策略是RSA256，也就是使用RSA私钥负责生成JWT Token，使用RSA公钥负责验证JWT Token，这样可以避免中心化验证服务的性能瓶颈和复杂性，同时基于公钥验证不会有安全泄露风险。
+目前JWT Token的验证策略是RSA256，默认秘钥长度为2048。使用RSA私钥负责生成JWT Token，使用RSA公钥负责验证JWT Token，这样可以避免中心化验证服务的性能瓶颈和复杂性，同时基于公钥验证不会有安全泄露风险。
 
 # Alibaba RSocket JWT token结构
 在介绍详细的验证和授权机制前，让我们看一下JWT Payload的结构，也就是Payload中包含哪些信息？
