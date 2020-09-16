@@ -1,10 +1,10 @@
-Alibaba RSocket Broker的安全模型介绍。
+Alibaba RSocket Broker的安全模型介绍。RSocket Broker采用零信任架构方案，如要求所有的接入应用都要经过验证，JWT token设计上增加授权信息等。
 
 # TLS + JWT Token
-目前RSocket Broker的安全策略主要源自TLS和JWT Token。其中TLS主要负责通讯的加密，而连接认证则是基于JWT Token。
+目前RSocket Broker的安全策略主要源自TLS和JWT Token。其中TLS主要负责通讯的加密，而连接认证则是基于JWT Token，力求保证每一个新建的连接都是被验证的。
 
 # TLS
-目前RSocket Broker支持的TLS规范为TLSv1.3和TLSv.1.2。 考虑到TLS代理的性能损失、内部部署的场景，默认TLS是不启用的。
+目前RSocket Broker支持的TLS规范为TLSv1.3和TLSv.1.2，从而确保通讯通道的安全。考虑到TLS代理的性能损失、内部部署的场景，默认TLS是不启用的。
 
 # JWT Token
 关于JWT的详细介绍，大家可以参考官方站点 https://jwt.io/ ，DZone上的这篇文章也不错 [JWT Token: Lightweight, Token-Based Authentication](https://dzone.com/articles/jwt-token-lightweight-token-based-authentication)
@@ -25,6 +25,8 @@ JWT Payload的元素信息：
 * "sas" (Service Accounts): 应用的服务账户列表，这个和K8S的Service Account机制一样，同一个Service Account下的应用可以相互通讯，缺失名称为default。注意: 即便机构ID相同，service account还必须相同，这样才可以通讯。多个服务账号名称之间都好分隔。
 * "roles" (Roles): 角色列表，如"external", "partner", "internal", "vip", "admin"等，这个和安全认证中的role是一样的
 * "authorities" (ACL): 权限列表，表示该token拥有访问特定权限，例如"account.read", "account.write"等。
+
+在JWT Token的信息中，认证是没有问题的，考虑得到实际的安全场景，原则上还要求添加授权信息，如角色列表和权限列表。
 
 # 获取RSocket Requester的IP地址
 在某些场景下，我们想在RSocket鉴权的时候，验证对方的IP地址，如是否在IP白名单内，从而保证一定的安全性。 在RSocket Java 1.1.0版本，
@@ -58,6 +60,8 @@ public Mono<RSocket> createResponder(ConnectionSetupPayload setupPayload, RSocke
                     });
                 })
 ```
+
+处于安全考虑，应用接入的IP地址会被RSocket Broker所记录。
 
 # 常见案例
 
