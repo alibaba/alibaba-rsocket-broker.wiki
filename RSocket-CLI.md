@@ -40,3 +40,6 @@ const result = await rsocket.requestResponse(Payload.fromText("Hello, I'm reques
 console.log(result.getDataUtf8());
 ```
 
+### jbang
+jbang(https://jbang.dev/)是将Java作为脚本运行的命令行工具，你可以使用jbang来调用和测试你的RSocket服务。请参考样例:
+https://github.com/alibaba/alibaba-rsocket-broker/tree/master/alibaba-rsocket-core/src/test/jbang
