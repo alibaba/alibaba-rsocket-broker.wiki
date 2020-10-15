@@ -119,6 +119,8 @@ Alibaba RSocket Broker采用标准的RSocket协议，但是在接入时还需要
 * 路由元信息(message/x.rsocket.routing.v0): 如 com.alibaba.user.UserService.findUserById
 * 数据编码元信息(message/x.rsocket.mime-type.v0): 如 json等
 
+可以参考 [RawRSocketTest.java](https://github.com/alibaba/alibaba-rsocket-broker/blob/master/example/rsocket-responder/src/test/java/com/alibaba/spring/boot/rsocket/demo/RawRSocketTest.java)
+
 ### 参考
 
 * RSocket对Top 20编程语言的支持：http://rsocketbyexample.info/top20/index.html
