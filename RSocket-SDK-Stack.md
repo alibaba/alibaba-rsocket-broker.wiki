@@ -99,6 +99,26 @@ class PythonInvocationHandler(object):
 
 更多语言的Proxy实现机制介绍在这里： https://rosettacode.org/wiki/Respond_to_an_unknown_method_call
 
+### Alibaba RSocket多语言接入
+Alibaba RSocket Broker采用标准的RSocket协议，但是在接入时还需要提供额外的一些metadata信息，如在连接时，需要提供：
+
+* 应用信息(message/x.rsocket.application+json):  提供接入方的信息，主要如下：
+
+```json
+{
+    "id": "uuid-1113" ,
+    "name:" : "app-1",
+    "ip": "192.168.1.2"
+}
+```
+
+* JWT信息(message/x.rsocket.authentication.v0):  标准的接入的安全认证信息，如果Broker没有启动安全信息，则不需要。
+
+在调用时，还需要提供三个metadata：
+
+* 路由元信息(message/x.rsocket.routing.v0): 如 com.alibaba.user.UserService.findUserById
+* 数据编码元信息(message/x.rsocket.mime-type.v0): 如 json等
+
 ### 参考
 
 * RSocket对Top 20编程语言的支持：http://rsocketbyexample.info/top20/index.html
