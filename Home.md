@@ -6,6 +6,7 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 
 * 开发环境设置: [Development Setup](Development-Setup)
 * Alibaba RSocket Broker的可观测性: [Alibaba RSocket Broker Observability](Alibaba-RSocket-Broker-Observability)
+* RSocket Spring Boot Actuator: [RSocket Spring Boot Actuator](Rsocket-Actuator)
 * 自定义数据序列化格式: [Customized Encoding](Customized-Encoding)
 * RSocket二进制和流式数据支持: [RSocket Binary](RSocket-Binary)
 * RSocket Broker和CloudEvents: [RSocket Broker CloudEvents](RSocket-Broker-CloudEvents)
