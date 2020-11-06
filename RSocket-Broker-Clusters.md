@@ -27,5 +27,5 @@
 upstream.clusters中有多个IP，所以复用LoadBalancedRSocket就可以。
 
 ##### 服务暴露
-各个子集群需要向中心集群注册自己能提供的服务。 子集群本身就维护着非常多的服务，并不是所有的服务都要想中心注册，
+各个子集群需要向中心集群注册自己能提供的服务。 子集群本身就维护着非常多的服务，并不是所有的服务都要向中心注册，
 只有那些包含global的label的服务才会向中心注册，通过监听服务上下线时间，然后向upstream clusters发送ServicesExposedEvent时间就可以。
