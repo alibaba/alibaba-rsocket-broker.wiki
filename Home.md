@@ -14,6 +14,7 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * RSocket Gateway接入: [RSocket Gateway](RSocket-Gateway)
 * RSocket路由规则: [RSocket Routing](RSocket-Routing)
 * RSocket SDK的技术栈: [RSocket SDK Stack](RSocket-SDK-Stack)
+* RSocket服务规划: [RSocket Services](RSocket-Services)
 * RSocket服务接口设计: [RSocket Service Interface Design](RSocket-Service-Interface-Design)
 * RSocket服务权重设计: [Service Weight Rating](Service-Weight-Rating)
 * RSocket SDK负载均衡: [RSocket SDK LoadBalance](RSocket-SDK-LoadBalance)
