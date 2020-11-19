@@ -18,3 +18,5 @@ Broker主要涉及服务的生命周期、状态维护、路由管理和数据�
 * Cloud Service Proxy: 对接外部云服务，更方便内部系统调用，且安全性也比较高
 
 这里要注意一下： 考虑到多语言的接入，服务接口一定要考虑多语言支持的问题，如必须支持Json数据格式，这样可以确保多语言接入。
+
+关于更多的Reactive服务规范草案，请参考：  https://github.com/alibaba-rsocket-broker/reactive-service-specification-proposals
