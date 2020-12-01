@@ -1,0 +1,25 @@
+Netty performance with io_uring
+
+```xml
+<dependencies>
+    <dependency>
+          <groupId>io.netty</groupId>
+          <artifactId>netty-transport-native-epoll</artifactId>
+          <version>4.1.54.Final</version>
+          <classifier>linux-x86_64</classifier>
+    </dependency>
+    <dependency>
+       <groupId>io.netty.incubator</groupId>
+       <artifactId>netty-incubator-transport-native-io_uring</artifactId>
+       <version>0.0.1.Final</version>
+       <classifier>linux-x86_64</classifier>
+    </dependency>
+</dependencies>
+```
+
+
+# References
+
+* Efficient IO with io_uring: https://kernel.dk/io_uring.pdf
+* What is io_uring? https://unixism.net/loti/what_is_io_uring.html
+* Linux异步IO新时代：io_uring https://kernel.taobao.org/2019/06/io_uring-a-new-linux-asynchronous-io-API/
