@@ -1,13 +1,17 @@
 Netty performance with io_uring
 
+* io_uring在网络编程方面的优化更适合长连接场景，在长连接场景下最高有20%多的提升，我们都知道RSocket是长连接的
+
+# Dependencies
+
 ```xml
 <dependencies>
-    <dependency>
+  <!--  <dependency>
           <groupId>io.netty</groupId>
           <artifactId>netty-transport-native-epoll</artifactId>
           <version>4.1.54.Final</version>
           <classifier>linux-x86_64</classifier>
-    </dependency>
+    </dependency>-->
     <dependency>
        <groupId>io.netty.incubator</groupId>
        <artifactId>netty-incubator-transport-native-io_uring</artifactId>
@@ -16,7 +20,6 @@ Netty performance with io_uring
     </dependency>
 </dependencies>
 ```
-
 
 # References
 
