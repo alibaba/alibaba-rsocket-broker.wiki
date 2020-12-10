@@ -33,6 +33,8 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * 2019年10月16日: Spring Boot 2.2.0发布，通过RSocket Starter正式支持RSocket
 * 2019年12月11日: Alibaba RSocket Broker正式开源，支持Service Mesh、流式消息和IoT
 * 2020年1月11日: RSocketByExample上线，RSocket知识中文站点 http://rsocketbyexample.info
+* 2020年5月12日: RSocket Java 1.0.0发布
+* 2020年11月10日: R2DBC加入Reactive Foundation基金会
 
 ### 媒体报道
 
