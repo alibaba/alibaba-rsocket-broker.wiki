@@ -31,13 +31,8 @@ public interface BroadcastSpread {
     Mono<Void> broadcastAll(CloudEventImpl cloudEvent);
 
     default CloudEventImpl<Map<String, Object>> buildMapCloudEvent(@NotNull String type, @NotNull String subject, @NotNull Map<String, Object> data) {
-        return CloudEventBuilder.<Map<String, Object>>builder()
-                .withId(UUID.randomUUID().toString())
-                .withSource(URI.create("broker://" + RSocketAppContext.ID))
-                .withType(type)
-                .withTime(ZonedDateTime.now())
-                .withDataContentType("application/json")
-                .withData(data)
+        return CloudEventBuilder.builder(data)
+                .withSource(BrokerAppContext.identity())
                 .withSubject(subject)
                 .build();
     }
