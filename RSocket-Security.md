@@ -34,6 +34,20 @@ JWT Payload的元素信息：
 
 在JWT Token的信息中，认证是没有问题的，考虑得到实际的安全场景，原则上还要求添加授权信息，如角色列表和权限列表。
 
+# Alibaba RSocket Broker的默认安全机制
+Alibaba RSocket Broker的默认的安全机制是基于JWT的organizations(orgs)和Service Accounts(sas)元信息。 每一个应用都会包含对应的orgs和sas字段，
+如果两个应用要能够相互访问，则orgs和sas需要有共同的交集，也就是包含同样的机构和服务账号。 举一个例子：
+
+* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT也包扩`{orgs: "taobao", sas: "user"}`，则A和B之间可以相互调用。如果你想让内部的应用都可以相互访问，应用的JWT只需要设置为`{orgs: "your_company", sas: "default"}` 就可以啦。
+* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "taobao", sas: "item"}`， A和B之间没有交集(Service Account没有交集)，则不能相互访问，如同一公司下不同产品线或者部门的应用不能相互访问。
+* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "taobao", sas: "user,item"}`， 则A和B的交集为`{orgs: "taobao", sas: "user"}`，则可以相互访问，如同一公司内部不同产品线的应用之间相互调用。
+* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "alipay", sas: "user"}`，A和B之间没有共同的交集(组织不相同)，则A和B之间不能相互访问，这表示不同组织的应用是不能相互访问的。
+* 如应用A的JWT包括`{orgs: "taobao, alipay", sas: "user"}`, 应用B的JWT包扩`{orgs: "alipay", sas: "user"}`，则A和B的交集为`{orgs: "alipay", sas: "user"}`，则可以相互访问，表示了某一组织其他组织的应用进行对应的授权。
+
+这样模式主要是简化默认的权限认证，当然也符合大多数公司的策略，你可以将Service Account连接为一个产品线或者部门，同一部门下的产品通常是可以相互访问的，如果想缩减访问范围，可以考虑子Service Account这种方式。
+JWT Token在生成时，要进行对应的安全设置，这样才能保证该默认规则的生效。
+当然你可以通过Broker的plugin机制加强验证，如添加角色判断等，这个就需要你自己编写对应的安全验证啦。
+
 # 获取RSocket Requester的IP地址
 在某些场景下，我们想在RSocket鉴权的时候，验证对方的IP地址，如是否在IP白名单内，从而保证一定的安全性。 在RSocket Java 1.1.0版本，
 DuplexConnection提供了remoteAddress()方法，你只需要通过鉴权时的requester对象的connection字段就可以就可以拿到连接方的IP地址。
