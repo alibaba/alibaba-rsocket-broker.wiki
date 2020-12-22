@@ -45,7 +45,7 @@ Alibaba RSocket Broker的默认的安全机制是基于JWT的organizations(orgs)
 * 如应用A的JWT包括`{orgs: "taobao, alipay", sas: "user"}`, 应用B的JWT包扩`{orgs: "alipay", sas: "user"}`，则A和B的交集为`{orgs: "alipay", sas: "user"}`，则可以相互访问，表示了某一组织其他组织的应用进行对应的授权。
 
 这样模式主要是简化默认的权限认证，当然也符合大多数公司的策略，你可以将Service Account连接为一个产品线或者部门，同一部门下的产品通常是可以相互访问的，如果想缩减访问范围，可以考虑子Service Account这种方式。这样设计的目的是简单，同时能够方便多种语言接入的方便，在服务层提供者这一层完全不需要做任何安全设置。
-JWT Token在生成时，要进行对应的安全设置，这样才能保证该默认规则的生效。
+JWT Token在生成时，要进行对应的安全设置，主要就是机构、服务账号和对应应用的角色列表，这样才能保证该默认规则的生效。
 当然你可以通过Broker的plugin机制加强验证，如添加角色判断等，这个就需要你自己编写对应的安全验证啦。
 
 # 获取RSocket Requester的IP地址
