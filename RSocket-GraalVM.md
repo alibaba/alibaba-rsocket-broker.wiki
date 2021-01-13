@@ -23,7 +23,7 @@ GraalVM Native-Image生成的可执行文件还是比较大，考虑到应用分
 # Compress executable binary with upx
 
 ```
-$ upx -v -7 -o rsocket-graal-demo-opt rsocket-graal-demo 
+$ upx -7 -k rsocket-graal-demo-opt rsocket-graal-demo 
 ```
 
 upx的压缩效果非常好，压缩后的文件只有原来文件的1/3左右，但是启动速度并没有受到影响，非常便于分发。
