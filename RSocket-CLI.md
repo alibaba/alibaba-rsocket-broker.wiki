@@ -20,6 +20,13 @@ rsc tcp://localhost:8080 --request --route hello -d Foo --debug
 
 rsc的站点为: https://github.com/making/rsc
 
+Alibaba RSocket Broker提供对rsc的定制版本，地址 https://github.com/alibaba-rsocket-broker/rsc
+再编译后，你可以使用以下命令进行测试：
+
+```
+$ rsc tcp://localhost:9999 --request --route com.alibaba.WordService.uppercase -d '["hello"]' --setupMetadata  '{"ip":"127.0.0.1","name":"MockApp","sdk":"SpringBoot/2.3.7","device":"JavaApp"}' --setupMetadataMimeType "APP_INFO" --debug
+```
+
 ### rsocket-go & rsocket-rust
 RSocket的Golang和Rust SDK，除了实现通讯协议外，也提供了对命令行的支持，但是主要是用于SDK开发测试。
 
