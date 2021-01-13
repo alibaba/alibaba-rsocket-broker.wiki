@@ -1,4 +1,5 @@
 RSocket结合GraalVM实现应用的Native Image化，GraalVM native image化后，会让应用启动的更快，内存消耗更小。
+Alibaba RSocket Broker在Spring Native基础上全面支持应用的native image化。
 
 # Spring Boot应用注意事项
 
@@ -27,4 +28,4 @@ $ upx -v -7 -o rsocket-graal-demo-opt rsocket-graal-demo
 
 upx的压缩效果非常好，压缩后的文件只有原来文件的1/3左右，但是启动速度并没有受到影响，非常便于分发。
 
-详细的Demo请参考： https://github.com/alibaba-rsocket-broker/rsocket-graal-demo
+更详细的应用请参考： https://github.com/alibaba-rsocket-broker/ali-rsocket-graal-demo
