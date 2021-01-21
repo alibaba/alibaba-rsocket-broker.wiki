@@ -10,7 +10,7 @@ $ rsocket-cli --request -i "I am a Client" --debug tcp://localhost:8765 # window
 ```
 
 ### rsc
-rsc是另外一个命令行工具，主要是基于Spring Boot开发，而且和GraalVM整合比较好，提供Native二进制的支持，不需要你安装JDK，就可以运行。
+rsc(https://github.com/making/rsc)是另外一个命令行工具，主要是基于Spring Boot开发，而且和GraalVM整合比较好，提供Native二进制的支持，不需要你安装JDK，就可以运行。
 
 rsc是基于Spring Boot开发，所以直接可以测试Spring Boot编写的服务，如支持RSocket的路由。
 
@@ -18,14 +18,26 @@ rsc是基于Spring Boot开发，所以直接可以测试Spring Boot编写的服�
 rsc tcp://localhost:8080 --request --route hello -d Foo --debug
 ```
 
-rsc的站点为: https://github.com/making/rsc
-
-Alibaba RSocket Broker提供对rsc的定制版本，地址 https://github.com/alibaba-rsocket-broker/rsc
-再编译后，你可以使用以下命令进行测试：
+rsc 0.7.1版本添加了对Alibaba RSocket Broker的支持， 你可以使用以下命令进行测试：
 
 ```
-$ rsc tcp://localhost:9999 --request --route com.alibaba.WordService.uppercase -d '["hello"]' --setupMetadata  '{"ip":"127.0.0.1","name":"MockApp","sdk":"SpringBoot/2.3.7","device":"JavaApp"}' --setupMetadataMimeType "APP_INFO" --debug
+$ rsc --setupMetadata '{"ip":"127.0.0.1","name":"rscCli","sdk":"SpringBoot/2.3.7","device":"JavaApp"}' --setupMetadataMimeType "APP_INFO" tcp://localhost:9999 --request --route com.alibaba.user.UserService.findById -d '[1]' --debug
 ```
+
+如果你不想输入那么长的命令，可以考虑创建一个shell函数，如alirsc，在该函数中设置一下原型信息，如下：
+
+```
+alirsc() {
+  rsc --setupMetadata '{"ip":"127.0.0.1","name":"MockApp","sdk":"SpringBoot/2.3.7","device":"JavaApp"}' --setupMetadataMimeType "APP_INFO" "$@"
+}
+```
+
+然后你就可以使用alirsc，命令和rsc是完全兼容的。
+
+```
+alirsc tcp://localhost:9999 --request --route com.alibaba.user.UserService.findById -d '[1]' --debug
+```
+
 
 ### rsocket-go & rsocket-rust
 RSocket的Golang和Rust SDK，除了实现通讯协议外，也提供了对命令行的支持，但是主要是用于SDK开发测试。
