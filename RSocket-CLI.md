@@ -62,3 +62,7 @@ console.log(result.getDataUtf8());
 ### jbang
 jbang(https://jbang.dev/)是将Java作为脚本运行的命令行工具，你可以使用jbang来调用和测试你的RSocket服务。请参考样例:
 https://github.com/alibaba/alibaba-rsocket-broker/tree/master/alibaba-rsocket-core/src/test/jbang
+
+### RSocket Chrome Dev Tools
+RSocket-JS支持在浏览器中通过WebSocket调用后端RSocket服务，如果出现一些错误，那么如何查看浏览器端到后端的RSocket的通讯情况？
+RSocket Chrome Dev Tools就是在Chrome中查看RSocket的通讯情况，详情请参考： https://github.com/rsocket/rsocket-chrome-devtools
