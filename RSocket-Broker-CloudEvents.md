@@ -42,22 +42,28 @@ public interface BroadcastSpread {
 考虑到方便应用接入端的统一处理，目前CloudEvents只支持JSON格式，你可以使用基于Map的CloudEvent或者你自己构建的事件对象，这个都是支持的。
 
 ### 应用端如何接入事件消费
-所有的CloudEvents事件都由"reactiveCloudEventProcessor"Spring Bean管理，你只需要订阅这个TopicProcessor，然后基于事件类型进行逻辑处理即可。
+所有的CloudEvents事件都由reactiveCloudEventProcessor和CloudEventsProcessor这两个Spring Bean管理，你只需要创建一个CloudEventsConsumer，然后基于事件类型进行逻辑处理即可。
+如处理Cache失效Event的样例代码如下：
 
 ```java
 @Component
-public class XxxxCloudEventProcessor {
+public class InvalidCacheEventConsumer implements CloudEventsConsumer {
+    @Autowired(required = false)
+    private CacheManager cacheManager;
 
-    @Autowired
-    @Qualifier("reactiveCloudEventProcessor")
-    private TopicProcessor<CloudEventImpl> eventProcessor;
-    
-    public void init() {
-        eventProcessor.subscribe(cloudEvent -> {
-            String type = cloudEvent.getAttributes().getType();
+    @Override
+    public boolean shouldAccept(CloudEventImpl<?> cloudEvent) {
+        String type = cloudEvent.getAttributes().getType();
+        return cacheManager != null && InvalidCacheEvent.class.getCanonicalName().equalsIgnoreCase(type);
+    }
+
+    @Override
+    public Mono<Void> accept(CloudEventImpl<?> cloudEvent) {
+        return Mono.fromRunnable(() -> {
+           // logic here
         });
     }
-}    
+}
 ```
 
 ### RSocket Broker集群广播
