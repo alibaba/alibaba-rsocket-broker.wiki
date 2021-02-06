@@ -70,9 +70,10 @@ public class InvalidCacheEventConsumer implements CloudEventsConsumer {
 
 ```
     @EventListener
-    public Mono<Void> handleCloudEvent(CloudEvent event) {
-        System.out.println("Event: " + event.getId());
-        return Mono.empty();
+    public Mono<Void> handleCloudEvent(final CloudEventImpl<?> event) {
+         return Mono.fromRunnable(() -> {
+           System.out.println("Event: " + event.getCloudEvent().getId());
+        });
     }
 ```
 
