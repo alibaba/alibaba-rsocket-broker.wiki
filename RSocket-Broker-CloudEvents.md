@@ -66,6 +66,16 @@ public class InvalidCacheEventConsumer implements CloudEventsConsumer {
 }
 ```
 
+此外你还可以基于Spring标准的EventListener来处理CloudEvent，样例代码如下：
+
+```
+    @EventListener
+    public Mono<Void> handleCloudEvent(CloudEvent event) {
+        System.out.println("Event: " + event.getId());
+        return Mono.empty();
+    }
+```
+
 ### RSocket Broker集群广播
 目前RSocket Broker采用gossip进行集群内消息广播，如统一设置过滤器规则、调整应用权重等，你可以根据实际的业务需求进行扩展。
 
