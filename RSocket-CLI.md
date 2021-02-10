@@ -65,4 +65,5 @@ https://github.com/alibaba/alibaba-rsocket-broker/tree/master/alibaba-rsocket-co
 
 ### RSocket Chrome Dev Tools
 RSocket-JS支持在浏览器中通过WebSocket调用后端RSocket服务，如果出现一些错误，那么如何查看浏览器端到后端的RSocket的通讯情况？
-RSocket Chrome Dev Tools就是在Chrome中查看RSocket的通讯情况，详情请参考： https://github.com/rsocket/rsocket-chrome-devtools
+RSocket Chrome Dev Tools就是在Chrome中查看RSocket的通讯情况。 现在你可以通过Chrome Store进行安装 https://chrome.google.com/webstore/detail/rsocket-frame-inspector/nijdiakpmjaohioaelphnfdbdpbbgkhc
+更多的信息请参考： https://github.com/rsocket/rsocket-chrome-devtools
