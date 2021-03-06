@@ -34,6 +34,9 @@ JWT Payload的元素信息：
 
 在JWT Token的信息中，认证是没有问题的，考虑得到实际的安全场景，原则上还要求添加授权信息，如角色列表和权限列表。
 
+如果是在P2P的通讯场景中，如ServiceA要要访问ServiceB的com.example.UserService的服务，那么ServiceA创建和ServiceB的连接时，提供的JWT Payload中的authorities包含对应的服务接口名称，
+这样的服务提供方可以使用RSA public key进行对应的JWT Token验证，然后允许相应的客户端创立对应的连接。
+
 # Alibaba RSocket Broker的默认安全机制
 Alibaba RSocket Broker的默认的安全机制是基于JWT的organizations(orgs)和Service Accounts(sas)元信息。 每一个应用都会包含对应的orgs和sas字段，
 如果两个应用要能够相互访问，则orgs和sas需要有共同的交集，也就是包含同样的机构和服务账号。 举一个例子：
