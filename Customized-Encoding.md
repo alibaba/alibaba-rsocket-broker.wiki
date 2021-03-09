@@ -7,6 +7,7 @@
 * Avro: Kafka主要采用Avro，可以考虑这种方式
 * Java Object: Java原生Object序列化方式
 * String: 基于UTF-8的字符串序列化
+* CloudEvents: 支持CloudEvent单参数序列化
 
 考虑到真实的场景中还有不少其他数据格式序列化的需求，也就是Customized Encoding，所以Alibaba RSocket Broker提供了自定义数据序列化。 步骤如下：
 
@@ -43,5 +44,15 @@ private String emojiBear = "我是🐻";
 public record UserRecord(@JsonProperty("id") Integer id, @JsonProperty("name") String name) implements Serializable {
 }
 ```
+
+# CloudEvent支持说明
+
+Alibaba RSocket Broker支持CloudEvents规范的CloudEvent接口，你可以在函数声明中使用CloudEvent作为参数类型或者返回值类型，代码如下：
+
+```
+    Mono<CloudEvent> processLoginEvent(CloudEvent loginEvent);
+```
+
+注意： 目前支持CloudEvent类型作为函数的唯一参数，如果函数包含多个参数，其中一个参数为CloudEvent，这种情况是不支持的。
 
 
