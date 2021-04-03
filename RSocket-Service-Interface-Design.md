@@ -177,6 +177,7 @@ default Mono<Long> saveAvatar(Long id, File avatar) {
 * default method对调用方友好，如File, InputStream等原本RPC非常难支持的，现在通过default method进行转换一些都可以支持
 * 预处理逻辑： 如果你想在客户端进行一些数据验证等，default method也是很好的手段
 * 性能考量: 如果你不想做对象序列化，你可以default method将对象转换为ByteBuf，然后使用ByteBuf传输数据，这个就非常高效。
+* default method和interface method支持重名的： 虽然服务接口中的函数是不允许重名的，但是default method可以和这些函数重名，主要是default method只是辅助我们编码，并未参与到实际的通讯中。
 
 
 Alibaba RSocket默认支持Interface default method，不需要什么额外设置。
