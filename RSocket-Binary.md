@@ -21,10 +21,10 @@ public interface UserService {
 public interface UserService {
    default Mono<Void> updateAvatar(Integer id, ByteBuffer avatar) {
        CompositeByteBuf byteBuf = PooledByteBufAllocator.DEFAULT.compositeDirectBuffer(2, toByteBuf(id), toByteBuf(avatar));
-       return _findByIdOrNick(byteBuf);
+       return findByIdOrNick(byteBuf);
     }
 
-    Mono<Void> _updateAvatar(ByteBuf byteBuf);  
+    Mono<Void> updateAvatar(ByteBuf byteBuf);  
 } 
 
 ```
@@ -35,7 +35,7 @@ public interface UserService {
 而在服务端，我们只需调用ByteBuf的接口，读取相关的数据，然后进行逻辑处理就可以啦，逻辑也非常简单。当然考虑到实际的便捷性，你可以使用一些工具类来简化你的工作。
 
 ```
-Mono<Void> _updateAvatar(ByteBuf byteBuf) {
+Mono<Void> updateAvatar(ByteBuf byteBuf) {
        int userId =  byteBuf.readInt();
        ByteBuf avatar = byteBuf.slice();
        ....
