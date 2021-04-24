@@ -1,6 +1,6 @@
 将RSocket Broker部署在集群之中，方便其他Kubernetes服务进行调用。
 
-## 准备工作
+# 准备工作
 
 * namespace: rsocket
 * service name: rsocket-broker
@@ -52,3 +52,69 @@ $ kubectl port-forward rsocket-requester-xxxx 8181:8181
 ```
 
 最后通过 `curl http://localhost:8181/user/1` 进行命令行测试。
+
+# TLS证书和秘钥设置
+RSocket Broker会从`$HOME/.rsocket`目录读取rsocket.p12文件进行对应的TLS设置，同时会读取jwt_rsa.pub公钥进行JWT Token的RSA验证。
+所以我们需要将这两个文件导入到Kubernetes形成Secret，命令如下：
+
+```
+kubectl create secret generic rsocket-broker-secrets \
+  --namespace=rsocket \
+  --from-file=tlsKeyStore=./rsocket.p12 \
+  --from-file=jwtRSAPubKey=./jwt_rsa.pub
+```
+
+接下来就是要在部署文件中添加对应的volume mount，样例代码如下： 
+
+```yaml
+spec:
+  replicas: 2
+  template:
+    metadata:
+      name: rsocket-broker
+      labels:
+        app: rsocket-broker
+    spec:
+      containers:
+        - name: rsocket-broker
+          image: linuxchina/alibaba-rsocket-broker-k8s:1.1.0-SNAPSHOT
+          ports:
+            - containerPort: 9997
+            - containerPort: 9998
+            - containerPort: 9999
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: "SPRING_PROFILES_ACTIVE"
+              value: "kubernetes"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 9997
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 9997
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 6
+          lifecycle:
+            preStop:
+              exec:
+                command: [ "sh", "-c", "sleep 30" ]
+          volumeMounts:
+            - name: rsocket-dir
+              mountPath: "/home/cnb/.rsocket"
+              readOnly: true
+      volumes:
+        - name: rsocket-dir
+          secret:
+            secretName: rsocket-broker-secrets
+            items:
+              - key: jwtRSAPubKey
+                path: jwt_rsa.pub
+              - key: tlsKeyStore
+                path: rsocket.p12
+```
