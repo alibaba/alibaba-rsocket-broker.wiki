@@ -27,6 +27,7 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * 服务网格Service Mesh: [Service Mesh with RSocket](Service-Mesh)
 * RSocket安全: [RSocket Security](RSocket-Security)
 * RSocket Broker多集群部署: [RSocket Broker Clusters](RSocket-Broker-Clusters)
+* RSocket Broker Kubernetes部署: [RSocket Broker Kubernetes](RSocket-Kubernetes)
 
 
 ### 大事记
