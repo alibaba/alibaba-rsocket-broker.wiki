@@ -6,13 +6,21 @@
 * service name: rsocket-broker
 * cluster manager: 基于Spring Cloud Kubernetes提供的ReactiveDiscoveryClient，每5秒钟查询一次服务实例列表
 
+# Helm支持
+最简单的方式就是使用Helm安装Alibaba RSocket Broker，地址 https://artifacthub.io/packages/helm/alibaba-rsocket-broker/alibaba-rsocket-broker
+
+```
+helm repo add alibaba-rsocket-broker https://alibaba-rsocket-broker.github.io/helm/charts/
+helm install rsocket-broker alibaba-rsocket-broker/alibaba-rsocket-broker
+```
+
 # Kubernetes的RSocket Broker Docker镜像
 
 运行在Kubernetes中的RSocket会使用到Spring Cloud Kubernetes，所以我们为其提供独立的镜像名称，为 `linuxchina/alibaba-rsocket-broker-k8s`。
 Kubernetes的RSocket Broker Docker镜像生成非常简单，执行以下命令即可：
 
 ```
-$ mvn -Pk8s -pl alibaba-broker-server -DskipTests clean package jib:dockerBuild
+$ mvn -Pk8s -pl alibaba-broker-server -DskipTests package spring-boot:build-image
 ```
 
 # RSocket Broker的Kubernetes部署
