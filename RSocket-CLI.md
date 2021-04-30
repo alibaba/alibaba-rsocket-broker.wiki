@@ -36,8 +36,8 @@ alirsc() {
 
 ```
 alirsc tcp://localhost:9999 --request --route com.alibaba.user.UserService.findById -d '[1]' --debug
+alirsc tcp://localhost:9999 --request --route com.alibaba.rsocket.discovery.DiscoveryService.getInstances -d '["*"]'
 ```
-
 
 ### rsocket-go & rsocket-rust
 RSocket的Golang和Rust SDK，除了实现通讯协议外，也提供了对命令行的支持，但是主要是用于SDK开发测试。
