@@ -49,9 +49,18 @@ rsocket.routes[0].service=com.alibaba.user.UserService2
 rsocket.routes[0].uris=tcp://localhost:42252
 ```
 
-然后启动rsocket-requester应用，使用wrk进行性能测试即可，建议进行一轮预热，然后各测试三轮，取平均值即可。
+然后启动rsocket-requester应用， 然后你可以使用以下两个命令分别对应请求次数的测试，测试的结果就会返回给curl请求：
+
+```
+$ curl http://localhost:8181/bench/serviceByBroker/1000
+$ curl http://localhost:8181/bench/serviceByDirect/1000
+```
+
+如果你想使用wrk进行性能测试，可以通过HTTP请求方式进行： 
 
 ```
 $ wrk -t5 -c50 -d30s --latency http://localhost:8181/user/1
 $ wrk -t5 -c50 -d30s --latency http://localhost:8181/user2/1
 ```
+
+**建议**： 进行一轮预热测试，然后各测试三轮，取平均值即可
