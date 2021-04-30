@@ -40,3 +40,18 @@ Alibaba RSocket Broker提供对Testcontainers的集成，也是非常简单，�
 * Testcontainers RSocket Broker module: https://github.com/alibaba-rsocket-broker/testcontainers-rsocket-broker-module
 * Embedded RSocket Broker for Spring Boot testing: https://github.com/alibaba-rsocket-broker/embedded-rsocket-broker
 
+
+# 性能测试
+如果你要测试RSocket直连和RSocket Broker的性能差异，你只需要在`example/rsocket-requester`应用的application.properties文件添加对应服务接口的直连地址，如下：
+
+```properties
+rsocket.routes[0].service=com.alibaba.user.UserService2
+rsocket.routes[0].uris=tcp://localhost:42252
+```
+
+然后启动rsocket-requester应用，使用wrk进行性能测试即可，建议进行一轮预热，然后各测试三轮，取平均值即可。
+
+```
+$ wrk -t5 -c50 -d30s --latency http://localhost:8181/user/1
+$ wrk -t5 -c50 -d30s --latency http://localhost:8181/user2/1
+```
