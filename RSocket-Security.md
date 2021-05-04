@@ -41,11 +41,11 @@ JWT Payload的元素信息：
 Alibaba RSocket Broker的默认的安全机制是基于JWT的organizations(orgs)和Service Accounts(sas)元信息。 每一个应用都会包含对应的orgs和sas字段，
 如果两个应用要能够相互访问，则orgs和sas需要有共同的交集，也就是包含同样的机构和服务账号。 举一个例子：
 
-* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT也包扩`{orgs: "taobao", sas: "user"}`，则A和B之间可以相互调用。如果你想让内部的应用都可以相互访问，应用的JWT只需要设置为`{orgs: "your_company", sas: "default"}` 就可以啦。
-* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "taobao", sas: "item"}`， A和B之间没有交集(Service Account没有交集)，则不能相互访问，如同一公司下不同产品线或者部门的应用不能相互访问。
-* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "taobao", sas: "user,item"}`， 则A和B的交集为`{orgs: "taobao", sas: "user"}`，则可以相互访问，如同一公司内部不同产品线的应用之间相互调用。
-* 如应用A的JWT包括`{orgs: "taobao", sas: "user"}`, 应用B的JWT包扩`{orgs: "alipay", sas: "user"}`，A和B之间没有共同的交集(组织不相同)，则A和B之间不能相互访问，这表示不同组织的应用是不能相互访问的。
-* 如应用A的JWT包括`{orgs: "taobao, alipay", sas: "user"}`, 应用B的JWT包扩`{orgs: "alipay", sas: "user"}`，则A和B的交集为`{orgs: "alipay", sas: "user"}`，则可以相互访问，表示了某一组织其他组织的应用进行对应的授权。
+* 如应用A的JWT包括`{orgs: ["taobao"], sas: ["user"]}`, 应用B的JWT也包扩`{orgs: ["taobao"], sas: ["user"]}`，则A和B之间可以相互调用。如果你想让内部的应用都可以相互访问，应用的JWT只需要设置为`{orgs: ["your_company"], sas: ["default"]}` 就可以啦。
+* 如应用A的JWT包括`{orgs: ["taobao"], sas: ["user"]}`, 应用B的JWT包扩`{orgs: ["taobao"], sas: ["item"]}`， A和B之间没有交集(Service Account没有交集)，则不能相互访问，如同一公司下不同产品线或者部门的应用不能相互访问。
+* 如应用A的JWT包括`{orgs: ["taobao"], sas: ["user"]}`, 应用B的JWT包扩`{orgs: ["taobao"], sas: ["user","item"]}`， 则A和B的交集为`{orgs: ["taobao"], sas: ["user"]}`，则可以相互访问，如同一公司内部不同产品线的应用之间相互调用。
+* 如应用A的JWT包括`{orgs: ["taobao"], sas: ["user"]}`, 应用B的JWT包扩`{orgs: ["alipay"], sas: ["user"]}`，A和B之间没有共同的交集(组织不相同)，则A和B之间不能相互访问，这表示不同组织的应用是不能相互访问的。
+* 如应用A的JWT包括`{orgs: ["taobao", "alipay"], sas: ["user"]}`, 应用B的JWT包扩`{orgs: ["alipay"], sas: ["user"]}`，则A和B的交集为`{orgs: ["alipay"], sas: ["user"]}`，则可以相互访问，表示了某一组织其他组织的应用进行对应的授权。
 
 这样模式主要是简化默认的权限认证，当然也符合大多数公司的策略，你可以将Service Account连接为一个产品线或者部门，同一部门下的产品通常是可以相互访问的，如果想缩减访问范围，可以考虑子Service Account这种方式。这样设计的目的是简单，同时能够方便多种语言接入的方便，在服务层提供者这一层完全不需要做任何安全设置。
 JWT Token在生成时，要进行对应的安全设置，主要就是机构、服务账号和对应应用的角色列表，这样才能保证该默认规则的生效。
