@@ -27,6 +27,7 @@ RSocket服务直连的背后原理：
 * 应用启动时，并不会创建直连服务，而是和Broker创建连接，所有的服务调用此时还是通过Broker进行转发的。
 * 应用和Broker创建连接后，如果Broker发现有应用有直连的服务接口信息，这时Broker会从路由表中查询直连服务对应的服务实例信息，过滤条件就是服务实例列表包含监听端口，然后就推送ServiceInstancesChangedEvent事件
 * 应用接收到ServiceInstancesChangedEvent事件后，如果服务对应的UpstreamCluster(服务连接管理器)不存在，则会创建该服务接口对应的UpstreamCluster，如果对应的UpstreamCluster已存在，则进行实例列表更新
+* 当有服务对应的实例上下线时，这个时候Broker会主动推送对应的ServiceInstancesChangedEvent，通知应用调整连接地址。
 * 为了确保服务对应的列表幂等，如推送的事件丢失等，UpstreamManager会每隔120秒进行一次和Broker同步，刷新直连服务对应的列表。
 * 服务消费方在调用远程服务，如果服务接口对应包含UpstreamCluster，则会走对应的UpstreamCluster方式，也就是服务直连，不然就是走Broker完成调用。 
 
