@@ -45,7 +45,7 @@ RSocket服务直连的背后原理：
 
 # Metrics
 
-服务直连后，虽然请求不进过Broker啦，但是Metrics和Tracing这些数据还是都包含的，不会丢失。在RSocket Broker设计中，Broker是可以主动采集任何应用的Metrics信息的，所以这些数据都不会丢失的。。
+服务直连后，虽然请求不进过Broker啦，但是Metrics和Tracing这些数据还是都包含的，不会丢失。在RSocket Broker设计中，Broker是可以主动采集任何应用的Metrics信息的，所以这些数据都不会丢失的。
 
 # RSocket Broker提供的服务连接方式
 
