@@ -21,6 +21,7 @@ Alibaba RSocket Broker的Wiki，主要提供RSocket, Reactive和Broker产品相�
 * RSocket服务接口设计: [RSocket Service Interface Design](RSocket-Service-Interface-Design)
 * RSocket服务权重设计: [Service Weight Rating](Service-Weight-Rating)
 * RSocket SDK负载均衡: [RSocket SDK LoadBalance](RSocket-SDK-LoadBalance)
+* RSocket Broker之服务点对点通讯: [RSocket P2P](RSocket-P2P)
 * Circuit Break & Back Pressure: [Circuit Break & Back Pressure](Circuit-Breaker-Back-Pressuire)
 * RSocket Kotlin Coroutines(协程)和异步Flow: [RSocket Kotlin Coroutines](RSocket-Kotlin-Coroutines)
 * 云原生和RSocket: [Cloud Native with RSocket](Cloud-Native-with-RSocket)
