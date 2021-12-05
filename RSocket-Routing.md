@@ -42,21 +42,23 @@ BinaryRoutingMetadata主要包括四个部分：
 *注意：* tag的key和value使用冒号分隔，而不是等号，这个要注意一下
 
 ```properties
-ip:192.168.1.33
-uuid:xxxxxx
-partition:1
+ipv4:192.168.1.33
+routeId:xxxxxx
+clusterName:1
 ```
 
-ip和uuid比较容易理解。 partition是处理数据级别分组的问题，如同样的UserService，如果你数据库设计采用了分库分表的设计，可能就有这个partition信息。
+ipv4和routeId比较容易理解。 clusterName是处理数据级别分组的问题，如同样的UserService，如果你数据库设计采用了分库分表的设计，可能就有这个clusterName信息。
 所有这些信息，你可以在RSocket控制台查找到。
 
 还有一种是基于元信息查找，如在RSocket服务端应用的application.properties文件包含RSocket metadata元信息，如下述开发者为leijuan:
 
 ```properties
-rsocket.metadata.developer=leijuan
+rsocket.metadata.userName=leijuan
 ```
 
-那么你将endpoint调整"developer:leijuan"，就可以将请求路由到包含对应metadata的服务提供方，方便你调试服务。
+那么你将endpoint调整"userName:leijuan"，就可以将请求路由到包含对应metadata的服务提供方，方便你调试服务。
+
+关于接入点的标准名称，建议采用Spring RSocket Broker推荐的Well-known Keys: https://github.com/rsocket-broker/rsocket-broker-spec/blob/master/RSocketBrokerSpecification.md#well-known-keys 
 
 *注意:* 目前endpoint并不支持多个规则的处理逻辑，如多个元信息匹配，在使用的时候注意一下。
 
