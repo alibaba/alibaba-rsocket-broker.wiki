@@ -21,7 +21,7 @@ public interface UserService {
 public interface UserService {
    default Mono<Void> updateAvatar(Integer id, ByteBuffer avatar) {
        CompositeByteBuf byteBuf = PooledByteBufAllocator.DEFAULT.compositeDirectBuffer(2, toByteBuf(id), toByteBuf(avatar));
-       return findByIdOrNick(byteBuf);
+       return updateAvatar(byteBuf);
     }
 
     Mono<Void> updateAvatar(ByteBuf byteBuf);  
